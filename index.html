@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hukum Mendel & Pewarisan Sifat — Modul Simulasi Lengkap</title>
+<title>Simulasi Virtual 3D — Hukum Mendel & Pewarisan Sifat</title>
 <style>
   :root{
     --navy:#0B1F3A; --teal:#1F7A8C; --white:#F5F7FA; --gold:#C9A227;
@@ -12,211 +12,273 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{scroll-behavior:smooth;}
-  body{
-    font-family:'Segoe UI', Inter, Montserrat, sans-serif;
+  body{font-family:'Segoe UI',Inter,Montserrat,sans-serif;
     background:radial-gradient(circle at 20% 10%, #12304f 0%, var(--navy) 45%, #06101f 100%);
-    color:var(--white); min-height:100vh; overflow-x:hidden;
-  }
-  header{text-align:center; padding:26px 16px 12px; border-bottom:1px solid var(--border);}
-  header h1{font-size:clamp(1.2rem,3vw,2rem); letter-spacing:3px; color:var(--gold);
+    color:var(--white); min-height:100vh; overflow-x:hidden;}
+
+  header{text-align:center; padding:24px 16px 10px; border-bottom:1px solid var(--border);}
+  header h1{font-size:clamp(1.15rem,3vw,1.9rem); letter-spacing:3px; color:var(--gold);
     text-shadow:0 0 24px rgba(201,162,39,.35); animation:fadeUp .8s ease;}
-  header p{margin-top:6px; font-size:clamp(.8rem,1.6vw,1rem); opacity:.85;}
+  header p{margin-top:6px; font-size:clamp(.78rem,1.5vw,.95rem); opacity:.85;}
   @keyframes fadeUp{from{opacity:0; transform:translateY(-12px);} to{opacity:1; transform:none;}}
 
-  nav.bab{
-    display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
-    padding:12px; position:sticky; top:0; z-index:30;
-    background:rgba(11,31,58,0.94); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);
-  }
-  nav.bab button{
-    background:transparent; color:var(--white); border:1px solid var(--border);
-    padding:7px 13px; border-radius:999px; cursor:pointer; font-size:.8rem; transition:.25s;
-  }
-  nav.bab button:hover{background:rgba(31,122,140,.35); transform:translateY(-1px);}
-  nav.bab button.active{background:var(--teal); border-color:var(--teal); color:#fff;
+  /* Toolbar fitur */
+  .toolbar{display:flex; justify-content:center; flex-wrap:wrap; gap:6px;
+    padding:8px; background:rgba(0,0,0,.3); border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:40; backdrop-filter:blur(8px);}
+  .toolbar button, .toolbar select{
+    background:rgba(255,255,255,.06); color:var(--white); border:1px solid var(--border);
+    padding:6px 11px; border-radius:999px; cursor:pointer; font-size:.75rem; transition:.2s;}
+  .toolbar button:hover{background:rgba(31,122,140,.4);}
+  .toolbar button.active{background:var(--teal); border-color:var(--teal);}
+  .toolbar .gold{background:var(--gold); color:#1a1205;}
+  .toolbar select{background:var(--navy);}
+
+  nav.bab{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
+    padding:10px; position:sticky; top:46px; z-index:30;
+    background:rgba(11,31,58,.94); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);}
+  nav.bab button{background:transparent; color:var(--white); border:1px solid var(--border);
+    padding:7px 12px; border-radius:999px; cursor:pointer; font-size:.78rem; transition:.25s;}
+  nav.bab button:hover{background:rgba(31,122,140,.35);}
+  nav.bab button.active{background:var(--teal); border-color:var(--teal);
     box-shadow:0 0 18px rgba(31,122,140,.6);}
 
-  .subnav{
-    display:flex; flex-wrap:wrap; gap:6px; justify-content:center;
-    padding:8px 12px; background:rgba(0,0,0,.2);
-    border-bottom:1px solid var(--border); position:sticky; top:57px; z-index:25;
-  }
-  .subnav button{
-    background:rgba(255,255,255,.05); color:var(--white); border:1px solid rgba(201,162,39,.25);
-    padding:5px 11px; border-radius:8px; cursor:pointer; font-size:.75rem; transition:.2s;
-  }
+  .subnav{display:flex; flex-wrap:wrap; gap:5px; justify-content:center;
+    padding:7px 10px; background:rgba(0,0,0,.2); border-bottom:1px solid var(--border);
+    position:sticky; top:96px; z-index:25;}
+  .subnav button{background:rgba(255,255,255,.05); color:var(--white);
+    border:1px solid rgba(201,162,39,.25); padding:5px 10px; border-radius:8px;
+    cursor:pointer; font-size:.72rem; transition:.2s;}
   .subnav button:hover{background:rgba(31,122,140,.3);}
   .subnav button.active{background:var(--gold); color:#1a1205; font-weight:600;}
 
-  .audio-bar{
-    display:flex; justify-content:center; align-items:center; gap:10px;
-    padding:8px; flex-wrap:wrap; background:rgba(0,0,0,.28);
-    border-bottom:1px solid var(--border); position:sticky; top:104px; z-index:22;
-  }
-  .audio-bar label{font-size:.75rem; opacity:.8;}
-  .audio-bar input[type=range]{width:100px; accent-color:var(--gold);}
-  .audio-bar button{background:var(--teal); border:none; color:#fff; padding:5px 12px;
-    border-radius:999px; cursor:pointer; font-size:.75rem; transition:.2s;}
+  .audio-bar{display:flex; justify-content:center; align-items:center; gap:9px;
+    padding:7px; flex-wrap:wrap; background:rgba(0,0,0,.28);
+    border-bottom:1px solid var(--border); position:sticky; top:140px; z-index:22;}
+  .audio-bar label{font-size:.73rem; opacity:.8;}
+  .audio-bar input[type=range]{width:90px; accent-color:var(--gold);}
+  .audio-bar button{background:var(--teal); border:none; color:#fff; padding:5px 11px;
+    border-radius:999px; cursor:pointer; font-size:.73rem; transition:.2s;}
   .audio-bar button:hover{background:#2a94a8;}
   .audio-bar button.stop{background:#8a3b3b;}
 
-  main{max-width:1100px; margin:0 auto; padding:22px 16px 80px;}
+  /* Subtitle overlay */
+  #subtitle{position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    max-width:80%; background:rgba(0,0,0,.78); color:#fff; padding:10px 18px;
+    border-radius:12px; font-size:.9rem; text-align:center; display:none; z-index:100;
+    border:1px solid var(--gold); animation:fadeUp .3s ease;}
+
+  main{max-width:1150px; margin:0 auto; padding:22px 16px 90px;}
   .bab-page{display:none;}
   .bab-page.active{display:block; animation:sectionIn .5s ease;}
   .sub-page{display:none;}
   .sub-page.active{display:block; animation:fadeUp .4s ease;}
   @keyframes sectionIn{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
 
-  h2{color:var(--gold); font-size:clamp(1.1rem,2.4vw,1.5rem); margin-bottom:4px;}
-  h3{color:var(--teal); font-size:1.05rem; margin:14px 0 6px;}
-  .sub{opacity:.8; margin-bottom:16px; font-size:.9rem;}
-  .card{
-    background:var(--panel); border:1px solid var(--border); border-radius:14px;
-    padding:18px; margin-bottom:16px;
-    box-shadow:0 8px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  h2{color:var(--gold); font-size:clamp(1.05rem,2.3vw,1.45rem); margin-bottom:4px;}
+  h3{color:var(--teal); font-size:1rem; margin:14px 0 6px;}
+  .sub{opacity:.8; margin-bottom:14px; font-size:.86rem;}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px; margin-bottom:14px;
+    box-shadow:0 8px 30px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04);}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px;}
   .tag{display:inline-block; padding:3px 10px; border-radius:999px;
     background:rgba(201,162,39,.18); border:1px solid var(--border);
-    font-size:.75rem; margin:2px;}
-  .narr{
-    font-style:italic; opacity:.92; border-left:3px solid var(--gold);
-    padding:9px 13px; margin-top:12px; line-height:1.6; font-size:.88rem;
-    background:rgba(201,162,39,.06); border-radius:0 8px 8px 0;
-  }
-  .btn{background:var(--teal); color:#fff; border:none; padding:8px 16px;
-    border-radius:999px; cursor:pointer; font-size:.82rem; margin:5px 3px;
+    font-size:.73rem; margin:2px;}
+  .narr{font-style:italic; opacity:.92; border-left:3px solid var(--gold);
+    padding:9px 13px; margin-top:10px; line-height:1.55; font-size:.85rem;
+    background:rgba(201,162,39,.06); border-radius:0 8px 8px 0;}
+  .btn{background:var(--teal); color:#fff; border:none; padding:7px 15px;
+    border-radius:999px; cursor:pointer; font-size:.8rem; margin:4px 3px;
     transition:.25s; font-weight:500;}
   .btn:hover{background:#2a94a8; transform:translateY(-2px);}
   .btn.gold{background:var(--gold); color:#1a1205;}
-  .btn.gold:hover{background:#e0b52e;}
 
-  .sim-box{
-    background:rgba(31,122,140,.08); border:1px dashed rgba(201,162,39,.4);
-    border-radius:12px; padding:16px; margin-top:10px;
-    display:flex; flex-direction:column; align-items:center; gap:10px;
-  }
-  .level-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center;}
-  .node{
-    padding:10px 14px; border-radius:10px; border:1px solid var(--border);
-    background:rgba(255,255,255,.04); font-size:.82rem; text-align:center;
-    transition:.3s; cursor:default;
-  }
+  .sim-box{background:rgba(31,122,140,.08); border:1px dashed rgba(201,162,39,.4);
+    border-radius:12px; padding:14px; margin-top:10px;
+    display:flex; flex-direction:column; align-items:center; gap:9px;}
+  .level-row{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; align-items:center;}
+  .node{padding:9px 13px; border-radius:10px; border:1px solid var(--border);
+    background:rgba(255,255,255,.04); font-size:.8rem; text-align:center; transition:.3s;}
   .node.hl{background:rgba(201,162,39,.3); border-color:var(--gold); transform:scale(1.06);}
-  .arrow-down{font-size:1.2rem; color:var(--gold);}
+  .arrow-down{font-size:1.1rem; color:var(--gold);}
 
-  .dna-visual{display:flex; flex-direction:column; gap:4px; align-items:center; margin:10px 0;}
-  .dna-row{display:flex; gap:8px; align-items:center; font-size:.8rem;}
-  .base{width:34px; height:34px; display:flex; align-items:center; justify-content:center;
-    border-radius:8px; font-weight:700; font-size:.8rem; transition:.3s;}
-  .base.A{background:#c0504d;} .base.T{background:#4f81bd;}
-  .base.G{background:#9bbb59;} .base.C{background:#8064a2;}
+  /* DNA 3D-ish */
+  .dna-visual{display:flex; flex-direction:column; gap:4px; align-items:center; margin:10px 0;
+    perspective:800px;}
+  .dna-row{display:flex; gap:8px; align-items:center; font-size:.78rem;
+    transform-style:preserve-3d; transition:transform .3s;}
+  .base{width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+    border-radius:8px; font-weight:700; font-size:.78rem; transition:.3s;
+    box-shadow:0 3px 8px rgba(0,0,0,.4), inset 0 1px 2px rgba(255,255,255,.25);}
+  .base.A{background:linear-gradient(145deg,#e06666,#9e2b2b);}
+  .base.T{background:linear-gradient(145deg,#6fa8dc,#2b4f7a);}
+  .base.G{background:linear-gradient(145deg,#a8d36a,#5a7a2a);}
+  .base.C{background:linear-gradient(145deg,#a88ac9,#4a3a6a);}
   .dna-row .bond{color:var(--gold); font-weight:700;}
-  .base.pair-hl{box-shadow:0 0 12px var(--gold); transform:scale(1.1);}
+  .base.pair-hl{box-shadow:0 0 14px var(--gold); transform:scale(1.12);}
 
-  .kromosom{display:flex; justify-content:center; align-items:center; gap:0; margin:16px 0;}
-  .kromatid{width:18px; height:90px; background:linear-gradient(var(--teal),#0d4c5c);
-    border-radius:10px; position:relative; transition:.3s;}
-  .kromatid::before,.kromatid::after{
-    content:''; position:absolute; left:0; right:0; height:6px; background:rgba(255,255,255,.25);
-  }
+  /* Kromosom */
+  .kromosom-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; margin:12px 0;}
+  .kromosom{display:flex; justify-content:center; align-items:center; gap:0;}
+  .kromatid{width:18px; height:88px;
+    background:linear-gradient(var(--teal),#0d4c5c); border-radius:10px;
+    position:relative; transition:.3s;
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.15), 0 4px 12px rgba(0,0,0,.4);}
+  .kromatid::before,.kromatid::after{content:''; position:absolute; left:0; right:0;
+    height:5px; background:rgba(255,255,255,.25);}
   .kromatid::before{top:25%;} .kromatid::after{bottom:25%;}
   .sentromer{width:14px; height:14px; background:var(--gold); border-radius:50%;
     margin:0 2px; z-index:2; box-shadow:0 0 10px var(--gold); transition:.3s;}
-  .krom-label{text-align:center; font-size:.78rem; opacity:.85; margin-top:4px;}
+  .krom-label{font-size:.73rem; opacity:.85; text-align:center; line-height:1.4;}
 
-  .split-visual{display:flex; flex-direction:column; align-items:center; gap:10px; margin:12px 0;}
-  .parent-circle{width:80px; height:80px; border-radius:50%;
-    background:rgba(31,122,140,.3); border:2px solid var(--teal);
-    display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--gold);}
-  .gametes{display:flex; gap:16px;}
-  .gamete{width:52px; height:52px; border-radius:50%;
-    background:rgba(201,162,39,.25); border:2px solid var(--gold);
-    display:flex; align-items:center; justify-content:center; font-weight:700;
-    transition:.4s; opacity:0; transform:scale(.5);}
+  /* Gamet */
+  .split-visual{display:flex; flex-direction:column; align-items:center; gap:9px; margin:10px 0;}
+  .parent-circle{width:76px; height:76px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #2b7f94, #0d3f4c);
+    border:2px solid var(--teal); display:flex; align-items:center; justify-content:center;
+    font-weight:700; color:var(--gold); box-shadow:0 0 20px rgba(31,122,140,.5);}
+  .gametes{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .gamete{width:48px; height:48px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #e0b52e, #8a6a10);
+    border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.8rem; transition:.4s; opacity:0; transform:scale(.5);}
   .gamete.show{opacity:1; transform:scale(1);}
 
+  /* Punnett */
   .punnett{display:grid; gap:5px; justify-content:center; margin:12px auto;}
-  .punnett.p2{grid-template-columns:repeat(3,64px);}
-  .punnett.p4{grid-template-columns:repeat(5,58px);}
-  .cell{display:flex; align-items:center; justify-content:center;
-    height:54px; border-radius:9px; font-weight:700; font-size:.9rem;
+  .punnett.p2{grid-template-columns:repeat(3,62px);}
+  .punnett.p4{grid-template-columns:repeat(5,56px);}
+  .cell{display:flex; align-items:center; justify-content:center; height:52px;
+    border-radius:9px; font-weight:700; font-size:.85rem;
     background:rgba(255,255,255,.04); border:1px solid var(--border);
     opacity:0; transform:scale(.85); transition:.4s;}
   .cell.show{opacity:1; transform:scale(1);}
-  .cell.head{background:var(--teal); color:#fff; font-size:.85rem; opacity:1; transform:none;}
-  .cell.dom{background:rgba(46,158,91,.3);}
-  .cell.mix{background:rgba(201,162,39,.25);}
-  .cell.res{background:rgba(200,80,80,.28);}
-  .ratio{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;}
-  .ratio div{flex:1; min-width:110px; text-align:center; padding:10px;
-    border-radius:10px; background:rgba(31,122,140,.15); border:1px solid var(--border);}
-  .ratio b{display:block; font-size:1.25rem; color:var(--gold);}
+  .cell.head{background:var(--teal); color:#fff; font-size:.8rem; opacity:1; transform:none;}
+  .cell.dom{background:rgba(46,158,91,.32);}
+  .cell.mix{background:rgba(201,162,39,.26);}
+  .cell.res{background:rgba(200,80,80,.3);}
+  .ratio{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+  .ratio div{flex:1; min-width:100px; text-align:center; padding:9px;
+    border-radius:10px; background:rgba(31,122,140,.15); border:1px solid var(--border);
+    font-size:.78rem;}
+  .ratio b{display:block; font-size:1.2rem; color:var(--gold);}
 
-  .plant{display:flex; flex-direction:column; align-items:center; gap:6px;
-    padding:14px; border-radius:12px; background:rgba(31,122,140,.12);
-    border:1px solid var(--border);}
+  /* Tanaman & bunga */
+  .plant{display:flex; flex-direction:column; align-items:center; gap:5px;
+    padding:12px; border-radius:12px; background:rgba(31,122,140,.12);
+    border:1px solid var(--border); transition:.3s;}
+  .plant:hover{transform:translateY(-3px);}
   .stem{width:6px; background:linear-gradient(var(--green),#0f4d2a); border-radius:3px;}
-  .stem.tall{height:95px;} .stem.short{height:48px;}
-  .leaves{display:flex; gap:26px; margin-top:-6px;}
-  .leaf{width:22px; height:12px; background:var(--green); border-radius:50% 0 50% 0; transform:rotate(-20deg);}
+  .stem.tall{height:88px;} .stem.short{height:44px;}
+  .leaves{display:flex; gap:24px; margin-top:-5px;}
+  .leaf{width:20px; height:11px; background:var(--green);
+    border-radius:50% 0 50% 0; transform:rotate(-20deg);}
   .leaf.r{transform:rotate(20deg) scaleX(-1);}
-  .pot{width:52px; height:22px; background:#5a3a1f; border-radius:0 0 10px 10px; position:relative;}
-  .pot::before{content:''; position:absolute; top:-3px; left:-3px; right:-3px; height:8px;
-    background:#7a4f2a; border-radius:5px;}
-  .label{font-weight:600; color:var(--gold); font-size:.82rem; text-align:center;}
+  .pot{width:48px; height:20px; background:#5a3a1f; border-radius:0 0 10px 10px;
+    position:relative;}
+  .pot::before{content:''; position:absolute; top:-3px; left:-3px; right:-3px;
+    height:7px; background:#7a4f2a; border-radius:5px;}
+  .label{font-weight:600; color:var(--gold); font-size:.78rem; text-align:center;}
 
-  .seeds{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px;}
-  .seed{display:flex; flex-direction:column; align-items:center; gap:4px;
-    font-size:.72rem; opacity:.9;}
-  .seed-shape{width:34px; height:26px; border-radius:50%;
-    border:2px solid rgba(0,0,0,.3); box-shadow:inset 0 -3px 6px rgba(0,0,0,.2);}
-  .seed-shape.round{background:#e8c84a;}
-  .seed-shape.wrinkle{background:#8bc34a; border-radius:40% 60% 55% 45%;}
-  .seed-shape.round-green{background:#5aa84b;}
-  .seed-shape.wrinkle-green{background:#3e7a32; border-radius:40% 60% 55% 45%;}
+  .flower{width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 -4px 10px rgba(0,0,0,.2);
+    position:relative;}
+  .flower::after{content:''; position:absolute; inset:14px;
+    border-radius:50%; background:rgba(255,255,255,.6);}
+  .flower.red{background:radial-gradient(circle,#ff6b6b,#a01818);}
+  .flower.white{background:radial-gradient(circle,#ffffff,#d0d0d0);}
+  .flower.pink{background:radial-gradient(circle,#ff9ec4,#c2557d);}
 
-  table.cmp{width:100%; border-collapse:collapse; margin-top:10px; font-size:.85rem;}
+  /* Biji */
+  .seeds{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:10px;}
+  .seed{display:flex; flex-direction:column; align-items:center; gap:3px;
+    font-size:.7rem; opacity:.92;}
+  .seed-shape{width:32px; height:24px; border-radius:50%;
+    border:2px solid rgba(0,0,0,.3); box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),
+      0 4px 10px rgba(0,0,0,.4);}
+  .seed-shape.round{background:radial-gradient(circle,#f5d94a,#b89a10);}
+  .seed-shape.wrinkle{background:radial-gradient(circle,#8bc34a,#4a7a1a);
+    border-radius:40% 60% 55% 45%;}
+  .seed-shape.round-green{background:radial-gradient(circle,#5aa84b,#2a5a1a);}
+  .seed-shape.wrinkle-green{background:radial-gradient(circle,#3e7a32,#1a3a12);
+    border-radius:40% 60% 55% 45%;}
+
+  table.cmp{width:100%; border-collapse:collapse; margin-top:10px; font-size:.82rem;}
   table.cmp th, table.cmp td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
   table.cmp th{background:rgba(31,122,140,.3); color:var(--gold);}
   table.cmp tr:nth-child(even) td{background:rgba(255,255,255,.03);}
 
-  .char-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:10px;}
+  .char-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:9px; margin-top:10px;}
   .char-item{background:rgba(255,255,255,.04); border:1px solid var(--border);
-    border-radius:10px; padding:10px; text-align:center; font-size:.78rem; transition:.3s;}
+    border-radius:10px; padding:9px; text-align:center; font-size:.75rem; transition:.3s;}
   .char-item:hover{background:rgba(31,122,140,.2); transform:translateY(-2px);}
-  .char-item b{display:block; color:var(--gold); margin-bottom:4px; font-size:.8rem;}
+  .char-item b{display:block; color:var(--gold); margin-bottom:3px; font-size:.78rem;}
 
-  .homolog{display:flex; flex-direction:column; gap:8px; align-items:center; margin:12px 0;}
+  .homolog{display:flex; flex-direction:column; gap:6px; align-items:center; margin:10px 0;}
   .chromo-pair{display:flex; gap:6px; align-items:center;}
-  .chromo{width:14px; height:70px; background:linear-gradient(var(--teal),#0d4c5c);
-    border-radius:8px; position:relative;}
+  .chromo{width:13px; height:66px; background:linear-gradient(var(--teal),#0d4c5c);
+    border-radius:8px; position:relative; box-shadow:0 3px 8px rgba(0,0,0,.4);}
   .chromo .alel{position:absolute; top:-22px; left:50%; transform:translateX(-50%);
-    font-weight:700; color:var(--gold); font-size:.85rem;}
+    font-weight:700; color:var(--gold); font-size:.8rem;}
 
-  footer{text-align:center; padding:20px; font-size:.75rem; opacity:.6;}
+  /* Perbandingan berdampingan */
+  .compare-visual{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:600px){ .compare-visual{grid-template-columns:1fr;} }
+  .compare-col{background:rgba(31,122,140,.1); border:1px solid var(--border);
+    border-radius:12px; padding:12px; text-align:center;}
+  .compare-col h4{color:var(--gold); margin-bottom:8px; font-size:.9rem;}
+
+  footer{text-align:center; padding:20px; font-size:.72rem; opacity:.6;}
   @media(max-width:520px){
-    .punnett.p4{grid-template-columns:repeat(5,50px);}
-    .cell{height:48px; font-size:.78rem;}
+    .punnett.p4{grid-template-columns:repeat(5,48px);}
+    .cell{height:46px; font-size:.76rem;}
     .seeds{grid-template-columns:repeat(2,1fr);}
+    nav.bab, .subnav, .audio-bar, .toolbar{top:auto!important; position:static!important;}
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>HUKUM MENDEL &amp; PEWARISAN SIFAT</h1>
-  <p>Modul Simulasi Pembelajaran IPA — SMP/MTs Kelas IX</p>
+  <h1>SIMULASI VIRTUAL 3D — HUKUM MENDEL &amp; PEWARISAN SIFAT</h1>
+  <p>IPA SMP/MTs Kelas IX (Fase D) · Modul Pembelajaran Interaktif</p>
 </header>
+
+<!-- TOOLBAR FITUR -->
+<div class="toolbar">
+  <button id="tbPlay">▶ Play</button>
+  <button id="tbPause">⏸ Pause</button>
+  <button id="tbReplay">↺ Replay</button>
+  <button id="tbPrev">◀ Prev</button>
+  <button id="tbNext">Next ▶</button>
+  <button id="tbFull">⛶ Fullscreen</button>
+  <button id="tbAudio" class="active">🔊 Audio</button>
+  <button id="tbSub">💬 Subtitle</button>
+  <select id="menuMateri" title="Daftar materi">
+    <option value="">📚 Pilih Materi…</option>
+    <option value="A">A · Konsep Dasar</option>
+    <option value="B">B · Materi Genetik &amp; Istilah</option>
+    <option value="C">C · Hukum Mendel</option>
+    <option value="D">D · Monohibrid</option>
+    <option value="E">E · Dihibrid</option>
+    <option value="F">F · Perbandingan</option>
+    <option value="G">G · Penutup</option>
+  </select>
+</div>
 
 <nav class="bab">
   <button class="active" data-bab="A">A · Konsep Dasar</button>
   <button data-bab="B">B · Materi Genetik &amp; Istilah</button>
-  <button data-bab="C">C · Sejarah Mendel</button>
-  <button data-bab="D">D · Hukum Mendel I &amp; II</button>
-  <button data-bab="E">E · Persilangan</button>
-  <button data-bab="F">F · Penutup</button>
+  <button data-bab="C">C · Hukum Mendel</button>
+  <button data-bab="D">D · Monohibrid</button>
+  <button data-bab="E">E · Dihibrid</button>
+  <button data-bab="F">F · Perbandingan</button>
+  <button data-bab="G">G · Penutup</button>
 </nav>
 
 <div class="subnav" id="subnav"></div>
@@ -228,12 +290,14 @@
   <button id="btnStop" class="stop">⏹ Stop</button>
   <label>Kecepatan:</label>
   <input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.95">
-  <span id="rateVal" style="font-size:.75rem;">0.95×</span>
+  <span id="rateVal" style="font-size:.72rem;">0.95×</span>
 </div>
+
+<div id="subtitle"></div>
 
 <main id="main">
 
-<!-- ================= BAB A ================= -->
+<!-- ============ BAB A ============ -->
 <div class="bab-page active" id="bab-A">
   <h2>A. Konsep Dasar Pewarisan Sifat</h2>
   <p class="sub">Pengertian, mekanisme, dan contoh pewarisan sifat.</p>
@@ -241,48 +305,59 @@
   <div class="sub-page active" id="A1">
     <h3>A.1 Pengertian Pewarisan Sifat</h3>
     <div class="card">
-      <p>Pewarisan sifat (<i>hereditas</i>) adalah proses penurunan karakteristik dari induk kepada keturunannya melalui materi genetik.</p>
-      <div class="narr" data-narasi="Pewarisan sifat atau hereditas adalah proses penurunan karakteristik dari induk kepada keturunannya melalui materi genetik.">Pewarisan sifat = penurunan karakteristik dari induk ke keturunan.</div>
+      <p>Pewarisan sifat (<i>hereditas</i>) adalah proses penurunan informasi genetik dari induk kepada keturunannya. Informasi genetik tersimpan dalam <b>DNA</b> dan menentukan karakteristik makhluk hidup. Ilmu yang mempelajarinya disebut <b>genetika</b>.</p>
+      <div class="grid3" style="margin-top:12px;">
+        <div class="char-item"><b>Manusia</b>Warna mata, rambut, tinggi badan</div>
+        <div class="char-item"><b>Hewan</b>Warna &amp; pola bulu</div>
+        <div class="char-item"><b>Tumbuhan</b>Warna bunga, bentuk biji</div>
+      </div>
+      <div class="narr" data-narasi="Pewarisan sifat atau hereditas adalah proses penurunan informasi genetik dari induk kepada keturunannya. Informasi genetik tersimpan dalam DNA dan menentukan karakteristik makhluk hidup. Ilmu yang mempelajari pewarisan sifat dan variasinya disebut genetika. Contohnya pada manusia, hewan, dan tumbuhan.">Pewarisan sifat = penurunan informasi genetik induk → keturunan.</div>
     </div>
   </div>
 
   <div class="sub-page" id="A2">
     <h3>A.2 Mekanisme Pewarisan Sifat</h3>
     <div class="card">
-      <p>Informasi genetik dari kedua induk bergabung melalui fertilisasi, membentuk zigot yang berkembang menjadi individu baru.</p>
+      <p>Pewarisan sifat melalui reproduksi seksual terjadi melalui tahapan berikut:</p>
       <div class="sim-box">
         <div class="level-row">
           <div class="node" id="mek-induk1">Induk 1</div>
           <div class="node" id="mek-induk2">Induk 2</div>
         </div>
-        <div class="arrow-down">↓</div>
+        <div class="arrow-down">↓ gamet</div>
         <div class="level-row">
-          <div class="node" id="mek-gamet1">Gamet</div>
-          <div class="node" id="mek-gamet2">Gamet</div>
+          <div class="node" id="mek-gamet1">Gamet jantan</div>
+          <div class="node" id="mek-gamet2">Gamet betina</div>
         </div>
-        <div class="arrow-down">↓</div>
+        <div class="arrow-down">↓ fertilisasi</div>
         <div class="node" id="mek-zigot">Zigot</div>
-        <div class="arrow-down">↓</div>
+        <div class="arrow-down">↓ pembelahan</div>
         <div class="node" id="mek-individu">Individu baru</div>
         <button class="btn" onclick="simMekanisme()">Jalankan Simulasi</button>
       </div>
-      <div class="narr" data-narasi="Informasi genetik dari kedua induk bergabung melalui fertilisasi, membentuk zigot yang berkembang menjadi individu baru.">Fertilisasi → zigot → individu baru.</div>
+      <p style="margin-top:12px; font-size:.88rem;"><b style="color:var(--gold)">Persamaan:</b> keturunan menerima informasi genetik dari kedua induk. <b style="color:var(--gold)">Perbedaan:</b> kombinasi alel berbeda, meiosis, rekombinasi, serta pengaruh lingkungan (nutrisi, cahaya, suhu).</p>
+      <div class="narr" data-narasi="Pewarisan sifat melalui reproduksi seksual terjadi ketika induk menghasilkan sel kelamin atau gamet. Gamet membawa seperangkat kromosom yang memuat gen. Gamet jantan dan betina bergabung melalui fertilisasi membentuk zigot. Zigot membelah dan berkembang menjadi individu baru. Persamaan sifat terjadi karena keturunan menerima informasi genetik dari kedua induknya. Perbedaan dapat terjadi akibat kombinasi alel yang berbeda, proses meiosis, rekombinasi, serta pengaruh lingkungan seperti nutrisi, cahaya, dan suhu.">Gamet → fertilisasi → zigot → individu baru.</div>
     </div>
   </div>
 
   <div class="sub-page" id="A3">
     <h3>A.3 Contoh Pewarisan Sifat</h3>
     <div class="card">
-      <div class="grid2">
-        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Tinggi (dominan)</div></div>
-        <div class="plant"><div class="stem short"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Pendek (resesif)</div></div>
+      <div class="grid3">
+        <div class="char-item"><b>Manusia</b>Golongan darah<br>Warna rambut<br>Warna mata<br>Tinggi badan</div>
+        <div class="char-item"><b>Hewan</b>Warna bulu<br>Pola bulu</div>
+        <div class="char-item"><b>Tumbuhan</b>Warna bunga<br>Tinggi batang<br>Bentuk biji<br>Warna biji</div>
       </div>
-      <div class="narr" data-narasi="Contoh pewarisan sifat pada tanaman kacang ercis adalah sifat tinggi batang, yang dominan, dan pendek, yang resesif.">Contoh: tinggi batang dominan, pendek resesif.</div>
+      <div class="grid2" style="margin-top:14px;">
+        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Tinggi (dominan, T)</div></div>
+        <div class="plant"><div class="stem short"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Pendek (resesif, t)</div></div>
+      </div>
+      <div class="narr" data-narasi="Contoh pewarisan sifat pada manusia antara lain golongan darah, warna rambut, warna mata, dan tinggi badan. Pada hewan, warna dan pola bulu. Pada tumbuhan, warna bunga, tinggi batang, bentuk biji, dan warna biji.">Contoh pada manusia, hewan, dan tumbuhan.</div>
     </div>
   </div>
 </div>
 
-<!-- ================= BAB B ================= -->
+<!-- ============ BAB B ============ -->
 <div class="bab-page" id="bab-B">
   <h2>B. Materi Genetik &amp; Istilah Dasar Genetika</h2>
   <p class="sub">Kromosom, DNA, gen, alel, dan istilah-istilah dasar.</p>
@@ -290,61 +365,78 @@
   <div class="sub-page active" id="B1">
     <h3>B.1.a Kromosom</h3>
     <div class="card">
-      <p>Kromosom adalah struktur benang yang mengandung DNA dan protein, terletak di inti sel.</p>
+      <p>Kromosom adalah struktur tersusun dari <b>DNA dan protein</b> yang berfungsi mengemas informasi genetik. Terletak di inti sel (nukleus).</p>
       <div class="sim-box">
-        <div class="kromosom">
-          <div class="kromatid"></div><div class="sentromer"></div><div class="kromatid"></div>
+        <div class="kromosom-wrap">
+          <div class="kromosom">
+            <div class="kromatid" id="kr1"></div>
+            <div class="sentromer" id="kr-sen"></div>
+            <div class="kromatid" id="kr2"></div>
+          </div>
+          <div class="krom-label">Kromatid saudara — Sentromer — Kromatid saudara<br>
+            Ujung: <b style="color:var(--gold)">telomer</b> · Protein: <b style="color:var(--gold)">histon</b></div>
         </div>
-        <div class="krom-label">Kromatid — Sentromer — Kromatid</div>
         <button class="btn" onclick="simKromosom()">Tandai Bagian</button>
       </div>
-      <div class="narr" data-narasi="Kromosom adalah struktur benang yang mengandung DNA dan protein, terletak di inti sel. Kromosom memiliki bagian kromatid, sentromer, dan telomer.">Kromosom = benang DNA + protein di inti sel.</div>
+      <p style="margin-top:10px; font-size:.86rem;"><b style="color:var(--gold)">Fungsi:</b> pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.</p>
+      <div class="narr" data-narasi="Kromosom merupakan struktur yang tersusun dari DNA dan protein serta berfungsi mengemas informasi genetik. Kromosom terletak di dalam inti sel. Struktur kromosom memiliki dua kromatid saudara, sentromer sebagai penghubung, telomer di bagian ujung, dan protein histon yang membantu pengemasan DNA. Fungsi kromosom adalah sebagai pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.">Kromosom = DNA + protein, pembawa gen.</div>
     </div>
   </div>
 
   <div class="sub-page" id="B2">
     <h3>B.1.b DNA</h3>
     <div class="card">
-      <p>DNA (<i>Deoxyribonucleic Acid</i>) adalah molekul heliks ganda yang menyimpan informasi genetik, tersusun dari basa nitrogen A–T dan G–C.</p>
+      <p>DNA (<i>deoxyribonucleic acid</i>) adalah molekul penyimpan informasi genetik, berbentuk <b>heliks ganda</b>.</p>
       <div class="sim-box">
         <div class="dna-visual" id="dnaVisual"></div>
         <button class="btn" onclick="simDNA()">Tampilkan Pasangan Basa</button>
+        <button class="btn gold" onclick="putarDNA()">Putar 3D</button>
       </div>
-      <div class="narr" data-narasi="DNA adalah molekul heliks ganda yang menyimpan informasi genetik, tersusun dari basa nitrogen Adenin berpasangan dengan Timin, dan Guanin berpasangan dengan Sitosin.">DNA = heliks ganda, basa A–T dan G–C.</div>
+      <p style="margin-top:10px; font-size:.86rem;">
+        <b style="color:var(--gold)">Komponen nukleotida:</b> gula deoksiribosa, fosfat, basa nitrogen.<br>
+        <b style="color:var(--gold)">Pasangan basa:</b> A–T dan G–C.<br>
+        <b style="color:var(--gold)">Letak:</b> inti sel, mitokondria, dan kloroplas (tumbuhan).<br>
+        <b style="color:var(--gold)">Fungsi:</b> menyimpan, menyalin, dan meneruskan informasi genetik.
+      </p>
+      <div class="narr" data-narasi="DNA atau deoxyribonucleic acid adalah molekul yang menyimpan informasi genetik. DNA berbentuk heliks ganda yang tersusun atas dua untai nukleotida. Komponen nukleotida terdiri dari gula deoksiribosa, fosfat, dan basa nitrogen. Basa nitrogen Adenin berpasangan dengan Timin, serta Guanin berpasangan dengan Sitosin. DNA terletak pada inti sel, mitokondria, dan kloroplas pada tumbuhan. Fungsi DNA adalah menyimpan, menyalin, dan meneruskan informasi genetik.">DNA = heliks ganda, A–T &amp; G–C.</div>
     </div>
   </div>
 
   <div class="sub-page" id="B3">
     <h3>B.1.c Gen</h3>
     <div class="card">
-      <p>Gen adalah segmen DNA yang mengkode suatu sifat. Gen terletak pada lokus tertentu di kromosom.</p>
+      <p>Gen adalah bagian DNA yang memuat informasi untuk menghasilkan produk fungsional berupa <b>RNA atau protein</b>. Letak gen pada kromosom disebut <b>lokus</b>.</p>
       <div class="sim-box">
         <div class="level-row">
           <div class="node" id="gen-dna">DNA</div>
           <div class="arrow-down">→</div>
-          <div class="node" id="gen-seg">Segmen Gen</div>
+          <div class="node" id="gen-seg">Segmen Gen (lokus)</div>
         </div>
         <button class="btn" onclick="simGen()">Sorot Gen</button>
       </div>
-      <div class="narr" data-narasi="Gen adalah segmen DNA yang mengkode suatu sifat. Gen terletak pada lokus tertentu di kromosom.">Gen = segmen DNA pengkode sifat.</div>
+      <div class="narr" data-narasi="Gen adalah bagian DNA yang memuat informasi untuk menghasilkan produk fungsional berupa RNA atau protein. Letak gen pada kromosom disebut lokus. Fungsi gen adalah menyediakan informasi untuk menghasilkan protein atau RNA yang berperan dalam menentukan karakter makhluk hidup.">Gen = segmen DNA pengkode RNA/protein.</div>
     </div>
   </div>
 
   <div class="sub-page" id="B4">
     <h3>B.1.d Alel</h3>
     <div class="card">
-      <p>Alel adalah bentuk alternatif dari gen yang menempati lokus sama pada kromosom homolog.</p>
+      <p>Alel adalah bentuk atau variasi alternatif dari suatu gen yang berada pada <b>lokus yang sama</b> pada kromosom homolog.</p>
       <div class="sim-box">
         <div class="homolog">
           <div class="chromo-pair">
-            <div class="chromo"><span class="alel">T</span></div>
-            <div class="chromo"><span class="alel">t</span></div>
+            <div class="chromo"><span class="alel" id="alel-T">T</span></div>
+            <div class="chromo"><span class="alel" id="alel-t">t</span></div>
           </div>
-          <div style="font-size:.8rem; opacity:.85;">Alel T (dominan) &amp; t (resesif)</div>
+          <div style="font-size:.78rem; opacity:.85;">Alel dominan (T) &amp; alel resesif (t)</div>
         </div>
         <button class="btn" onclick="simAlel()">Tampilkan Alel</button>
       </div>
-      <div class="narr" data-narasi="Alel adalah bentuk alternatif dari gen yang menempati lokus sama pada kromosom homolog. Contohnya alel T untuk tinggi dan alel t untuk pendek.">Alel = bentuk alternatif gen pada lokus sama.</div>
+      <p style="margin-top:10px; font-size:.86rem;">
+        <b style="color:var(--gold)">Alel dominan:</b> menentukan fenotipe meskipun hanya satu salinan (contoh: T).<br>
+        <b style="color:var(--gold)">Alel resesif:</b> menghasilkan fenotipe resesif bila kedua alel bersifat resesif (contoh: tt).
+      </p>
+      <div class="narr" data-narasi="Alel adalah bentuk atau variasi alternatif dari suatu gen yang berada pada lokus yang sama pada kromosom homolog. Alel dominan dapat menentukan fenotipe pada kondisi dominansi penuh meskipun hanya terdapat satu salinan. Alel resesif menghasilkan fenotipe resesif apabila kedua alel dalam pasangan tersebut bersifat resesif. Contohnya alel T untuk batang tinggi dan alel t untuk batang pendek pada tanaman kacang ercis.">Alel = variasi gen pada lokus sama.</div>
     </div>
   </div>
 
@@ -352,7 +444,9 @@
     <h3>B.1.e Hubungan Kromosom, DNA, Gen, dan Alel</h3>
     <div class="card">
       <div class="sim-box">
-        <div class="level-row"><div class="node hl">Kromosom</div></div>
+        <div class="level-row"><div class="node hl">Inti sel</div></div>
+        <div class="arrow-down">↓</div>
+        <div class="level-row"><div class="node">Kromosom</div></div>
         <div class="arrow-down">↓</div>
         <div class="level-row"><div class="node">DNA</div></div>
         <div class="arrow-down">↓</div>
@@ -360,7 +454,8 @@
         <div class="arrow-down">↓</div>
         <div class="level-row"><div class="node">Alel</div></div>
       </div>
-      <div class="narr" data-narasi="Kromosom mengandung DNA, DNA mengandung gen, dan gen memiliki alel sebagai bentuk alternatifnya.">Kromosom → DNA → Gen → Alel.</div>
+      <p style="margin-top:10px; font-size:.85rem; opacity:.9;">Kromosom, DNA, gen, dan alel saling berhubungan, tetapi <b>bukan struktur yang sama</b>.</p>
+      <div class="narr" data-narasi="Hubungan kromosom, DNA, gen, dan alel dapat dijelaskan secara bertahap. Di dalam inti sel terdapat kromosom. Kromosom tersusun dari DNA. Gen adalah bagian dari DNA. Alel adalah variasi dari gen. Kromosom, DNA, gen, dan alel saling berhubungan, tetapi bukan struktur yang sama.">Inti → Kromosom → DNA → Gen → Alel.</div>
     </div>
   </div>
 
@@ -368,63 +463,46 @@
     <h3>B.2 Istilah Dasar Genetika</h3>
     <div class="card">
       <div class="char-grid" id="istilahGrid"></div>
-      <div class="narr" data-narasi="Istilah dasar genetika meliputi Parental, Filial, Gamet, Genotipe, Fenotipe, Homozigot, Heterozigot, sifat dominan, dan sifat resesif.">Istilah dasar: P, F, Gamet, Genotipe, Fenotipe, Homozigot, Heterozigot, Dominan, Resesif.</div>
+      <div class="narr" data-narasi="Istilah dasar genetika meliputi Parental atau P, yaitu individu induk yang disilangkan. Filial atau F, yaitu generasi keturunan hasil persilangan; F1 adalah keturunan pertama dan F2 adalah keturunan kedua. Gamet adalah sel reproduksi haploid yang membawa satu set kromosom, dibentuk melalui meiosis. Genotipe adalah susunan alel yang dimiliki individu, misalnya TT, Tt, dan tt. Fenotipe adalah karakter yang dapat diamati, misalnya batang tinggi atau pendek. Homozigot adalah kondisi ketika dua alel sama, yaitu homozigot dominan TT dan homozigot resesif tt. Heterozigot adalah kondisi ketika dua alel berbeda, misalnya Tt. Dominan dan resesif menjelaskan hubungan kedua alel terhadap sifat yang muncul.">Istilah dasar genetika.</div>
     </div>
   </div>
 </div>
 
-<!-- ================= BAB C ================= -->
+<!-- ============ BAB C ============ -->
 <div class="bab-page" id="bab-C">
-  <h2>C. Sejarah Percobaan Gregor Mendel</h2>
-  <p class="sub">Mengenal Mendel, kacang ercis, dan percobaannya.</p>
+  <h2>C. Hukum Mendel</h2>
+  <p class="sub">Sejarah percobaan, Hukum I, Hukum II, dan perbandingannya.</p>
 
   <div class="sub-page active" id="C1">
-    <h3>C.1 Mengenal Gregor Mendel</h3>
+    <h3>C.1 Sejarah Percobaan Gregor Mendel</h3>
     <div class="card">
-      <p>Gregor Mendel adalah biarawan dan ilmuwan yang meneliti pewarisan sifat menggunakan tanaman kacang ercis.</p>
-      <div class="narr" data-narasi="Gregor Mendel adalah biarawan dan ilmuwan yang meneliti pewarisan sifat menggunakan tanaman kacang ercis.">Mendel = bapak genetika.</div>
+      <p>Gregor Mendel meneliti pewarisan sifat menggunakan tanaman kacang ercis (<i>Pisum sativum</i>) di kebun percobaannya.</p>
+      <p style="margin-top:8px;"><b style="color:var(--gold)">Alasan memilih kacang ercis:</b></p>
+      <ul style="margin:6px 0 0 18px; font-size:.86rem; line-height:1.7;">
+        <li>Sifat mudah dibedakan</li>
+        <li>Dapat melakukan penyerbukan sendiri</li>
+        <li>Mudah disilangkan</li>
+        <li>Menghasilkan banyak keturunan</li>
+        <li>Siklus hidup relatif singkat</li>
+      </ul>
+      <div class="char-grid" style="margin-top:12px;">
+        <div class="char-item"><b>Warna Bunga</b>Ungu / Putih</div>
+        <div class="char-item"><b>Bentuk Biji</b>Bulat / Keriput</div>
+        <div class="char-item"><b>Warna Biji</b>Kuning / Hijau</div>
+        <div class="char-item"><b>Tinggi Tanaman</b>Tinggi / Pendek</div>
+      </div>
+      <div class="narr" data-narasi="Gregor Mendel meneliti pewarisan sifat menggunakan tanaman kacang ercis atau Pisum sativum. Mendel memilih kacang ercis karena memiliki sifat yang mudah dibedakan, dapat melakukan penyerbukan sendiri, mudah disilangkan, menghasilkan banyak keturunan, dan memiliki siklus hidup relatif singkat. Karakter yang diamati antara lain warna bunga, bentuk biji, warna biji, dan tinggi tanaman.">Mendel &amp; kacang ercis.</div>
     </div>
   </div>
 
   <div class="sub-page" id="C2">
-    <h3>C.2 Tanaman Kacang Ercis</h3>
+    <h3>C.2 Hukum Mendel I — Hukum Segregasi</h3>
     <div class="card">
-      <p>Mendel memilih kacang ercis karena mudah ditanam, cepat berproduksi, dan memiliki sifat kontras yang jelas.</p>
-      <div class="char-grid">
-        <div class="char-item"><b>Bentuk Biji</b>Bulat / Keriput</div>
-        <div class="char-item"><b>Warna Biji</b>Kuning / Hijau</div>
-        <div class="char-item"><b>Warna Bunga</b>Ungu / Putih</div>
-        <div class="char-item"><b>Bentuk Polong</b>Menggembung / Berlekuk</div>
-        <div class="char-item"><b>Warna Polong</b>Hijau / Kuning</div>
-        <div class="char-item"><b>Letak Bunga</b>Aksial / Terminal</div>
-        <div class="char-item"><b>Tinggi Batang</b>Tinggi / Pendek</div>
-      </div>
-      <div class="narr" data-narasi="Mendel memilih kacang ercis karena mudah ditanam, cepat berproduksi, dan memiliki tujuh sifat kontras yang jelas: bentuk biji, warna biji, warna bunga, bentuk polong, warna polong, letak bunga, dan tinggi batang.">7 sifat kontras kacang ercis.</div>
-    </div>
-  </div>
-
-  <div class="sub-page" id="C3">
-    <h3>C.3 Percobaan Gregor Mendel</h3>
-    <div class="card">
-      <p>Mendel menyilangkan tanaman dengan sifat kontras, mengamati generasi F1 dan F2, lalu menyimpulkan pola pewarisan sifat.</p>
-      <div class="narr" data-narasi="Mendel menyilangkan tanaman dengan sifat kontras, mengamati generasi pertama dan kedua, lalu menyimpulkan pola pewarisan sifat.">F1 dan F2 diamati → pola pewarisan.</div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= BAB D ================= -->
-<div class="bab-page" id="bab-D">
-  <h2>D. Hukum Mendel</h2>
-  <p class="sub">Hukum Mendel I (segregasi) dan Hukum Mendel II (asortasi bebas).</p>
-
-  <div class="sub-page active" id="D1">
-    <h3>D.1 Hukum Mendel I — Segregasi</h3>
-    <div class="card">
-      <p>Sepasang alel berpisah saat pembentukan gamet; setiap gamet hanya membawa satu alel.</p>
+      <p>Pasangan alel akan <b>berpisah</b> saat pembentukan gamet, sehingga setiap gamet hanya membawa satu alel dari pasangan tersebut.</p>
       <div class="sim-box">
         <div class="split-visual">
           <div class="parent-circle">Tt</div>
-          <div class="arrow-down">↓</div>
+          <div class="arrow-down">↓ meiosis</div>
           <div class="gametes">
             <div class="gamete" id="seg-t">T</div>
             <div class="gamete" id="seg-t2">t</div>
@@ -432,107 +510,271 @@
         </div>
         <button class="btn" onclick="simSegregasi()">Jalankan Segregasi</button>
       </div>
-      <div class="narr" data-narasi="Hukum Mendel satu menjelaskan bahwa sepasang alel yang mengendalikan suatu karakter akan berpisah saat pembentukan gamet, sehingga setiap gamet hanya membawa satu alel dari pasangan tersebut. Peluang gamet T adalah lima puluh persen dan gamet t lima puluh persen.">Alel berpisah → gamet T 50%, t 50%.</div>
+      <p style="margin-top:10px; font-size:.86rem;">Hukum Mendel I menjadi dasar <b>persilangan monohibrid</b>. Peluang gamet T = 50%, gamet t = 50%.</p>
+      <div class="narr" data-narasi="Hukum Mendel satu atau Hukum Segregasi menjelaskan bahwa pasangan alel akan berpisah saat pembentukan gamet sehingga setiap gamet hanya membawa satu alel dari pasangan tersebut. Contohnya individu bergenotipe Tt akan menghasilkan gamet T dan gamet t. Hukum ini menjadi dasar persilangan monohibrid.">Alel berpisah → gamet T 50%, t 50%.</div>
     </div>
   </div>
 
-  <div class="sub-page" id="D2">
-    <h3>D.2 Hukum Mendel II — Asortasi Bebas</h3>
+  <div class="sub-page" id="C3">
+    <h3>C.3 Hukum Mendel II — Hukum Asortasi Bebas</h3>
     <div class="card">
-      <p>Alel dari gen berbeda berasortasi bebas saat meiosis, menghasilkan kombinasi gamet yang beragam.</p>
+      <p>Alel dari gen berbeda dapat <b>dikelompokkan secara bebas</b> saat gamet dibentuk, apabila kedua gen berasortasi bebas.</p>
       <div class="sim-box">
         <div class="split-visual">
           <div class="parent-circle">BbKk</div>
-          <div class="arrow-down">↓</div>
-          <div class="gametes" style="flex-wrap:wrap;">
+          <div class="arrow-down">↓ meiosis</div>
+          <div class="gametes">
             <div class="gamete" id="as-bk1">BK</div>
             <div class="gamete" id="as-bk2">Bk</div>
             <div class="gamete" id="as-bk3">bK</div>
             <div class="gamete" id="as-bk4">bk</div>
           </div>
         </div>
-        <button class="btn" onclick="simAsortasi()">Jalankan Asortasi Bebas</button>
+        <button class="btn" onclick="simAsortasi()">Jalankan Asortasi</button>
       </div>
-      <div class="narr" data-narasi="Hukum Mendel dua menjelaskan bahwa pemisahan alel dari satu gen dapat berlangsung secara bebas terhadap pemisahan alel gen lain apabila kedua gen berasortasi bebas. Individu BbKk menghasilkan empat jenis gamet: BK, Bk, bK, dan bk, masing-masing berpeluang dua puluh lima persen.">4 gamet: BK, Bk, bK, bk (25%).</div>
+      <p style="margin-top:10px; font-size:.86rem;">Setiap gamet membawa satu alel dari gen B/b dan satu alel dari gen K/k. Asortasi bebas berlaku pada gen di kromosom berbeda atau cukup berjauhan pada kromosom yang sama.</p>
+      <div class="narr" data-narasi="Hukum Mendel dua atau Hukum Asortasi Bebas menjelaskan bahwa alel dari gen berbeda dapat dikelompokkan secara bebas ketika gamet dibentuk, apabila kedua gen berasortasi bebas. Individu BbKk menghasilkan empat jenis gamet, yaitu BK, Bk, bK, dan bk. Setiap gamet membawa satu alel dari gen B atau b dan satu alel dari gen K atau k. Asortasi bebas terutama berlaku pada gen yang berada di kromosom berbeda atau cukup berjauhan pada kromosom yang sama.">4 gamet: BK, Bk, bK, bk.</div>
+    </div>
+  </div>
+
+  <div class="sub-page" id="C4">
+    <h3>C.4 Perbandingan Hukum Mendel I dan II</h3>
+    <div class="card">
+      <div class="compare-visual">
+        <div class="compare-col">
+          <h4>Hukum Mendel I</h4>
+          <p style="font-size:.82rem;">Pemisahan pasangan alel dari <b>satu gen</b>.</p>
+          <div class="split-visual" style="margin-top:8px;">
+            <div class="parent-circle" style="width:56px;height:56px;font-size:.85rem;">Tt</div>
+            <div class="arrow-down">↓</div>
+            <div class="gametes"><div class="gamete show" style="width:38px;height:38px;font-size:.75rem;">T</div><div class="gamete show" style="width:38px;height:38px;font-size:.75rem;">t</div></div>
+          </div>
+        </div>
+        <div class="compare-col">
+          <h4>Hukum Mendel II</h4>
+          <p style="font-size:.82rem;">Pengelompokan alel dari <b>gen berbeda</b> secara bebas.</p>
+          <div class="split-visual" style="margin-top:8px;">
+            <div class="parent-circle" style="width:56px;height:56px;font-size:.78rem;">BbKk</div>
+            <div class="arrow-down">↓</div>
+            <div class="gametes" style="flex-wrap:wrap;gap:6px;">
+              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">BK</div>
+              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">Bk</div>
+              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">bK</div>
+              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">bk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:12px; font-size:.85rem; text-align:center;">Kedua hukum saling melengkapi dalam menjelaskan pewarisan sifat.</p>
+      <div class="narr" data-narasi="Hukum Mendel satu menjelaskan pemisahan pasangan alel dari satu gen. Hukum Mendel dua menjelaskan pengelompokan alel dari gen berbeda secara bebas. Kedua hukum saling melengkapi dalam menjelaskan pewarisan sifat.">Hukum I &amp; II saling melengkapi.</div>
     </div>
   </div>
 </div>
 
-<!-- ================= BAB E ================= -->
-<div class="bab-page" id="bab-E">
-  <h2>E. Simulasi Persilangan</h2>
-  <p class="sub">Monohibrid dan dihibrid.</p>
+<!-- ============ BAB D ============ -->
+<div class="bab-page" id="bab-D">
+  <h2>D. Persilangan Monohibrid</h2>
+  <p class="sub">Satu karakter: tinggi batang (T/t).</p>
 
-  <div class="sub-page active" id="E1">
-    <h3>E.1 Persilangan Monohibrid (Tt × Tt)</h3>
+  <div class="sub-page active" id="D1">
+    <h3>D.1 Pengertian</h3>
     <div class="card">
-      <div class="grid2">
-        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Induk 1 · Tt (tinggi)</div></div>
-        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Induk 2 · Tt (tinggi)</div></div>
-      </div>
+      <p>Persilangan monohibrid mengamati <b>satu karakter</b> berbeda antara dua induk. Contoh: T = batang tinggi (dominan), t = batang pendek (resesif).</p>
+      <div class="narr" data-narasi="Persilangan monohibrid merupakan persilangan yang mengamati satu karakter berbeda antara dua induk. Contohnya tinggi batang tanaman kacang ercis, dengan T untuk batang tinggi yang dominan, dan t untuk batang pendek yang resesif.">Monohibrid = satu karakter.</div>
     </div>
+  </div>
+
+  <div class="sub-page" id="D2">
+    <h3>D.2 Persilangan Generasi Pertama (F1)</h3>
     <div class="card">
-      <p><b style="color:var(--gold)">Kotak Punnett 2 × 2</b></p>
+      <p style="text-align:center; margin-bottom:10px;"><b style="color:var(--gold)">P: TT × tt</b> &nbsp;→&nbsp; Gamet: T × t</p>
+      <div class="grid2">
+        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">TT (tinggi)</div></div>
+        <div class="plant"><div class="stem short"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">tt (pendek)</div></div>
+      </div>
+      <div class="ratio" style="margin-top:14px;">
+        <div><b>100%</b>Tt</div>
+        <div><b>100%</b>tinggi</div>
+      </div>
+      <p style="margin-top:10px; font-size:.86rem;">Seluruh F1 bergenotipe <b>Tt</b> dan berfenotipe <b>batang tinggi</b>. Keseragaman F1 terjadi karena seluruh keturunan memperoleh alel T dari induk pertama dan alel t dari induk kedua.</p>
+      <div class="narr" data-narasi="Persilangan generasi pertama atau F1 antara TT dan tt menghasilkan gamet T dari induk pertama dan gamet t dari induk kedua. Seluruh keturunan F1 memiliki genotipe Tt dan fenotipe batang tinggi. Keseragaman F1 terjadi karena seluruh keturunan memperoleh alel T dari induk pertama dan alel t dari induk kedua.">F1: 100% Tt tinggi.</div>
+    </div>
+  </div>
+
+  <div class="sub-page" id="D3">
+    <h3>D.3 Persilangan Generasi Kedua (F2)</h3>
+    <div class="card">
+      <p style="text-align:center; margin-bottom:10px;"><b style="color:var(--gold)">P: Tt × Tt</b> &nbsp;→&nbsp; Gamet: T, t × T, t</p>
       <div class="punnett p2" id="punnett2"></div>
       <div style="text-align:center;">
         <button class="btn" onclick="isiPunnett2()">Tampilkan Hasil</button>
         <button class="btn gold" onclick="resetPunnett2()">Ulangi</button>
       </div>
       <div class="ratio" id="ratio2" style="display:none;">
-        <div><b>1 TT</b>tinggi</div><div><b>2 Tt</b>tinggi</div><div><b>1 tt</b>pendek</div>
+        <div><b>1 TT</b>tinggi (25%)</div>
+        <div><b>2 Tt</b>tinggi (50%)</div>
+        <div><b>1 tt</b>pendek (25%)</div>
       </div>
-      <p style="margin-top:12px; text-align:center; color:var(--gold); font-weight:600;">Fenotipe F2 = 3 tinggi : 1 pendek</p>
-      <div class="narr" data-narasi="Persilangan monohibrid Tt dengan Tt menghasilkan keturunan TT, Tt, Tt, dan tt. Karena T dominan, fenotipenya tiga tinggi banding satu pendek.">Tt × Tt → 3 tinggi : 1 pendek.</div>
+      <p style="margin-top:12px; text-align:center; color:var(--gold); font-weight:600;">Rasio genotipe 1 : 2 : 1 · Rasio fenotipe 3 : 1</p>
+      <p style="margin-top:8px; font-size:.84rem; opacity:.88; text-align:center;">Hasil persilangan merupakan <b>peluang</b>, bukan kepastian jumlah pada keturunan nyata.</p>
+      <div class="narr" data-narasi="Persilangan generasi kedua atau F2 antara Tt dan Tt menghasilkan gamet T dan t dari masing-masing induk. Diagram Punnett dua kali dua menghasilkan TT, Tt, Tt, dan tt. Rasio genotipe adalah satu TT banding dua Tt banding satu tt. Rasio fenotipe adalah tiga tinggi banding satu pendek. Peluang TT dua puluh lima persen, Tt lima puluh persen, dan tt dua puluh lima persen. Hasil persilangan merupakan peluang, bukan kepastian jumlah setiap sifat pada keturunan nyata.">F2: 3 tinggi : 1 pendek.</div>
     </div>
   </div>
 
-  <div class="sub-page" id="E2">
-    <h3>E.2 Persilangan Dihibrid (BbKk × BbKk)</h3>
+  <div class="sub-page" id="D4">
+    <h3>D.4 Dominansi Tidak Sempurna (Intermediet)</h3>
     <div class="card">
-      <span class="tag">B = bulat</span><span class="tag">b = keriput</span>
-      <span class="tag">K = kuning</span><span class="tag">k = hijau</span>
-      <p style="margin-top:10px;">Setiap induk menghasilkan 4 gamet: BK, Bk, bK, bk (masing-masing 25%).</p>
-    </div>
-    <div class="card">
-      <p><b style="color:var(--gold)">Tabel Punnett 4 × 4</b></p>
-      <div class="punnett p4" id="punnett4"></div>
-      <div style="text-align:center;">
-        <button class="btn" onclick="isiPunnett4()">Tampilkan 16 Kombinasi</button>
-        <button class="btn gold" onclick="resetPunnett4()">Ulangi</button>
+      <p>Dominansi tidak sempurna terjadi ketika fenotipe heterozigot <b>berbeda</b> dari kedua homozigot dan menunjukkan sifat perantara. Contoh: bunga pukul empat (<i>Mirabilis jalapa</i>).</p>
+      <div class="grid3" style="margin-top:12px;">
+        <div class="plant"><div class="flower red"></div><div class="label" style="margin-top:8px;">MM — Merah</div></div>
+        <div class="plant"><div class="flower pink"></div><div class="label" style="margin-top:8px;">Mm — Merah muda</div></div>
+        <div class="plant"><div class="flower white"></div><div class="label" style="margin-top:8px;">mm — Putih</div></div>
       </div>
-      <div class="ratio" id="ratio4" style="display:none;">
-        <div><b>9</b>bulat kuning</div><div><b>3</b>bulat hijau</div>
-        <div><b>3</b>keriput kuning</div><div><b>1</b>keriput hijau</div>
+      <p style="margin-top:12px; font-size:.86rem;"><b style="color:var(--gold)">P: MM × mm</b> → F1: 100% Mm (merah muda).</p>
+      <p style="margin-top:6px; font-size:.86rem;"><b style="color:var(--gold)">P: Mm × Mm</b> → F2: 1 MM merah : 2 Mm merah muda : 1 mm putih.</p>
+      <div class="ratio">
+        <div><b>1</b>merah</div><div><b>2</b>merah muda</div><div><b>1</b>putih</div>
       </div>
-      <div class="seeds" id="seeds"></div>
-      <p style="margin-top:12px; text-align:center; color:var(--gold); font-weight:600;">Fenotipe F2 = 9 : 3 : 3 : 1</p>
-      <div class="narr" data-narasi="Persilangan dihibrid BbKk dengan BbKk menghasilkan enam belas kombinasi. Perbandingan fenotipenya sembilan bulat kuning, tiga bulat hijau, tiga keriput kuning, dan satu keriput hijau.">BbKk × BbKk → 9:3:3:1.</div>
+      <div class="narr" data-narasi="Dominansi tidak sempurna atau intermediet terjadi ketika fenotipe heterozigot berbeda dari kedua homozigot dan menunjukkan sifat perantara. Contohnya bunga pukul empat atau Mirabilis jalapa. MM menghasilkan bunga merah, mm menghasilkan bunga putih, dan Mm menghasilkan bunga merah muda. Persilangan MM dengan mm menghasilkan seluruh F1 merah muda. Persilangan Mm dengan Mm menghasilkan MM merah, Mm merah muda, Mm merah muda, dan mm putih. Rasio genotipe dan fenotipe F2 adalah satu banding dua banding satu.">Intermediet: 1 : 2 : 1.</div>
     </div>
   </div>
 </div>
 
-<!-- ================= BAB F ================= -->
+<!-- ============ BAB E ============ -->
+<div class="bab-page" id="bab-E">
+  <h2>E. Persilangan Dihibrid</h2>
+  <p class="sub">Dua karakter: bentuk biji (B/b) &amp; warna biji (K/k).</p>
+
+  <div class="sub-page active" id="E1">
+    <h3>E.1 Pengertian</h3>
+    <div class="card">
+      <p>Persilangan dihibrid mengamati <b>dua karakter berbeda</b> secara bersamaan.</p>
+      <span class="tag">B = bulat (dominan)</span><span class="tag">b = keriput (resesif)</span>
+      <span class="tag">K = kuning (dominan)</span><span class="tag">k = hijau (resesif)</span>
+      <div class="seeds" style="margin-top:12px;">
+        <div class="seed"><div class="seed-shape round"></div>Bulat Kuning</div>
+        <div class="seed"><div class="seed-shape round-green"></div>Bulat Hijau</div>
+        <div class="seed"><div class="seed-shape wrinkle"></div>Keriput Kuning</div>
+        <div class="seed"><div class="seed-shape wrinkle-green"></div>Keriput Hijau</div>
+      </div>
+      <div class="narr" data-narasi="Persilangan dihibrid adalah persilangan yang mengamati dua karakter berbeda secara bersamaan. Contohnya pada tanaman kacang ercis, bentuk biji dengan B untuk bulat yang dominan dan b untuk keriput yang resesif, serta warna biji dengan K untuk kuning yang dominan dan k untuk hijau yang resesif.">Dihibrid = dua karakter.</div>
+    </div>
+  </div>
+
+  <div class="sub-page" id="E2">
+    <h3>E.2 Pembentukan Gamet</h3>
+    <div class="card">
+      <p>Individu heterozigot <b>BbKk</b> menghasilkan 4 jenis gamet: BK, Bk, bK, bk.</p>
+      <div class="sim-box">
+        <div class="split-visual">
+          <div class="parent-circle">BbKk</div>
+          <div class="arrow-down">↓</div>
+          <div class="gametes">
+            <div class="gamete" id="eg-bk1">BK</div>
+            <div class="gamete" id="eg-bk2">Bk</div>
+            <div class="gamete" id="eg-bk3">bK</div>
+            <div class="gamete" id="eg-bk4">bk</div>
+          </div>
+        </div>
+        <button class="btn" onclick="simGametDihibrid()">Tampilkan Gamet</button>
+      </div>
+      <p style="margin-top:10px; font-size:.88rem;"><b style="color:var(--gold)">Rumus:</b> G = 2ⁿ</p>
+      <p style="font-size:.84rem; opacity:.88;">G = jumlah jenis gamet · n = jumlah pasangan alel heterozigot</p>
+      <p style="font-size:.84rem; margin-top:4px;">Contoh BbKk → 2² = <b>4 jenis gamet</b>.</p>
+      <div class="narr" data-narasi="Individu heterozigot BbKk menghasilkan empat jenis gamet, yaitu BK, Bk, bK, dan bk. Setiap gamet membawa satu alel dari setiap pasangan gen. Jumlah jenis gamet dapat dihitung dengan rumus G sama dengan dua pangkat n, dengan G adalah jumlah jenis gamet dan n adalah jumlah pasangan alel heterozigot. Contoh BbKk menghasilkan dua pangkat dua sama dengan empat jenis gamet.">G = 2ⁿ → 4 gamet.</div>
+    </div>
+  </div>
+
+  <div class="sub-page" id="E3">
+    <h3>E.3 Persilangan Generasi Pertama (F1)</h3>
+    <div class="card">
+      <p style="text-align:center; margin-bottom:10px;"><b style="color:var(--gold)">P: BBKK × bbkk</b> &nbsp;→&nbsp; Gamet: BK × bk</p>
+      <div class="ratio" style="margin-top:10px;">
+        <div><b>100%</b>BbKk</div>
+        <div><b>100%</b>Bulat Kuning</div>
+      </div>
+      <p style="margin-top:10px; font-size:.86rem;">Seluruh F1 bergenotipe <b>BbKk</b> dengan fenotipe <b>biji bulat kuning</b>.</p>
+      <div class="narr" data-narasi="Persilangan generasi pertama atau F1 antara BBKK dan bbkk menghasilkan gamet BK dari induk pertama dan bk dari induk kedua. Seluruh F1 bergenotipe BbKk dengan fenotipe biji bulat kuning.">F1: 100% BbKk bulat kuning.</div>
+    </div>
+  </div>
+
+  <div class="sub-page" id="E4">
+    <h3>E.4 Persilangan Generasi Kedua (F2)</h3>
+    <div class="card">
+      <p style="text-align:center; margin-bottom:10px;"><b style="color:var(--gold)">P: BbKk × BbKk</b> · Gamet: BK, Bk, bK, bk</p>
+      <div class="punnett p4" id="punnett4"></div>
+      <div style="text-align:center;">
+        <button class="btn" onclick="isiPunnett4()">Tampilkan 16 Kotak</button>
+        <button class="btn gold" onclick="resetPunnett4()">Ulangi</button>
+      </div>
+      <div class="ratio" id="ratio4" style="display:none;">
+        <div><b>9</b>bulat kuning (56,25%)</div>
+        <div><b>3</b>bulat hijau (18,75%)</div>
+        <div><b>3</b>keriput kuning (18,75%)</div>
+        <div><b>1</b>keriput hijau (6,25%)</div>
+      </div>
+      <div class="seeds" id="seeds"></div>
+      <p style="margin-top:12px; text-align:center; color:var(--gold); font-weight:600;">Rasio fenotipe 9 : 3 : 3 : 1</p>
+      <p style="margin-top:8px; font-size:.82rem; opacity:.85;">Berlaku bila kedua gen berasortasi bebas, dominansi penuh, dan tidak ada interaksi gen yang mengubah pengelompokan fenotipe.</p>
+      <div class="narr" data-narasi="Persilangan F2 antara BbKk dan BbKk menghasilkan gamet BK, Bk, bK, dan bk dari masing-masing induk. Diagram Punnett empat kali empat menghasilkan enam belas kotak. Terdapat empat kelompok fenotipe, yaitu sembilan bulat kuning, tiga bulat hijau, tiga keriput kuning, dan satu keriput hijau. Rasio fenotipe adalah sembilan banding tiga banding tiga banding satu. Persentase bulat kuning lima puluh enam koma dua puluh lima persen, bulat hijau delapan belas koma tujuh puluh lima persen, keriput kuning delapan belas koma tujuh puluh lima persen, dan keriput hijau enam koma dua puluh lima persen. Rasio tersebut berlaku jika kedua gen berasortasi bebas, menunjukkan dominansi penuh, dan tidak terdapat interaksi gen yang mengubah pengelompokan fenotipe.">F2: 9 : 3 : 3 : 1.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BAB F ============ -->
 <div class="bab-page" id="bab-F">
-  <h2>F. Penutup &amp; Rangkuman</h2>
-  <p class="sub">Perbedaan monohibrid dan dihibrid.</p>
-  <div class="card">
-    <table class="cmp">
-      <thead><tr><th>Aspek</th><th>Monohibrid</th><th>Dihibrid</th></tr></thead>
-      <tbody>
-        <tr><td>Jumlah sifat</td><td>1 sifat</td><td>2 sifat</td></tr>
-        <tr><td>Contoh</td><td>Tt × Tt</td><td>BbKk × BbKk</td></tr>
-        <tr><td>Jumlah gamet</td><td>2 (T, t)</td><td>4 (BK, Bk, bK, bk)</td></tr>
-        <tr><td>Kotak Punnett</td><td>2 × 2</td><td>4 × 4</td></tr>
-        <tr><td>Rasio fenotipe F2</td><td>3 : 1</td><td>9 : 3 : 3 : 1</td></tr>
-      </tbody>
-    </table>
-    <div class="narr" data-narasi="Memahami genetika berarti memahami bagaimana kehidupan mewariskan karakteristik dari satu generasi ke generasi berikutnya.">Memahami genetika = memahami pewarisan antargenerasi.</div>
+  <h2>F. Perbandingan Monohibrid dan Dihibrid</h2>
+  <div class="sub-page active" id="F1">
+    <div class="card">
+      <div class="compare-visual">
+        <div class="compare-col">
+          <h4>Monohibrid</h4>
+          <ul style="text-align:left; margin-left:18px; font-size:.82rem; line-height:1.7;">
+            <li>1 karakter</li>
+            <li>Contoh: Tt × Tt</li>
+            <li>2 jenis gamet tiap induk</li>
+            <li>Punnett 2 × 2</li>
+            <li>Genotipe 1 : 2 : 1</li>
+            <li>Fenotipe 3 : 1</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>Dihibrid</h4>
+          <ul style="text-align:left; margin-left:18px; font-size:.82rem; line-height:1.7;">
+            <li>2 karakter</li>
+            <li>Contoh: BbKk × BbKk</li>
+            <li>4 jenis gamet tiap induk</li>
+            <li>Punnett 4 × 4</li>
+            <li>Genotipe 1:2:1:2:4:2:1:2:1</li>
+            <li>Fenotipe 9 : 3 : 3 : 1</li>
+          </ul>
+        </div>
+      </div>
+      <div class="narr" data-narasi="Persilangan monohibrid mengamati satu karakter, contohnya Tt dengan Tt. Setiap induk menghasilkan dua jenis gamet. Diagram Punnett dua kali dua. Rasio genotipe satu banding dua banding satu, dan rasio fenotipe tiga banding satu. Persilangan dihibrid mengamati dua karakter, contohnya BbKk dengan BbKk. Setiap induk menghasilkan empat jenis gamet. Diagram Punnett empat kali empat. Rasio genotipe satu banding dua banding satu banding dua banding empat banding dua banding satu banding dua banding satu, dan rasio fenotipe sembilan banding tiga banding tiga banding satu.">Perbandingan monohibrid &amp; dihibrid.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BAB G ============ -->
+<div class="bab-page" id="bab-G">
+  <h2>G. Penutup</h2>
+  <div class="sub-page active" id="G1">
+    <div class="card">
+      <div class="grid2">
+        <div class="plant"><div class="stem tall"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Tinggi</div></div>
+        <div class="plant"><div class="stem short"></div><div class="leaves"><div class="leaf"></div><div class="leaf r"></div></div><div class="pot"></div><div class="label">Pendek</div></div>
+      </div>
+      <p style="margin-top:14px; line-height:1.8; font-size:.9rem;">
+        Pewarisan sifat berlangsung melalui penurunan informasi genetik dari induk kepada keturunannya. DNA, kromosom, gen, dan alel memiliki peran dalam penyimpanan serta penyaluran informasi genetik. Hukum Mendel I menjelaskan pemisahan pasangan alel, sedangkan Hukum Mendel II menjelaskan pengelompokan alel dari gen berbeda secara bebas apabila memenuhi kondisi asortasi bebas.
+      </p>
+      <div class="narr" data-narasi="Pewarisan sifat berlangsung melalui penurunan informasi genetik dari induk kepada keturunannya. DNA, kromosom, gen, dan alel memiliki peran dalam penyimpanan serta penyaluran informasi genetik. Hukum Mendel satu menjelaskan pemisahan pasangan alel, sedangkan Hukum Mendel dua menjelaskan pengelompokan alel dari gen berbeda secara bebas apabila memenuhi kondisi asortasi bebas.">Rangkuman: DNA → pewarisan → Hukum Mendel.</div>
+    </div>
   </div>
 </div>
 
 </main>
 
-<footer>Modul Simulasi IPA · Hukum Mendel &amp; Pewarisan Sifat</footer>
+<footer>Simulasi Virtual 3D · Hukum Mendel &amp; Pewarisan Sifat · IPA SMP/MTs Kelas IX</footer>
 
 <script>
 /* =========================================================
@@ -542,10 +784,11 @@ const SUBBAB = {
   A: [['A1','Pengertian'],['A2','Mekanisme'],['A3','Contoh']],
   B: [['B1','Kromosom'],['B2','DNA'],['B3','Gen'],['B4','Alel'],
       ['B5','Hubungan'],['B6','Istilah Dasar']],
-  C: [['C1','Mengenal Mendel'],['C2','Kacang Ercis'],['C3','Percobaan']],
-  D: [['D1','Hukum I'],['D2','Hukum II']],
-  E: [['E1','Monohibrid'],['E2','Dihibrid']],
-  F: []
+  C: [['C1','Sejarah Mendel'],['C2','Hukum I'],['C3','Hukum II'],['C4','Perbandingan']],
+  D: [['D1','Pengertian'],['D2','F1'],['D3','F2'],['D4','Intermediet']],
+  E: [['E1','Pengertian'],['E2','Gamet'],['E3','F1'],['E4','F2']],
+  F: [['F1','Perbandingan']],
+  G: [['G1','Rangkuman']]
 };
 
 /* =========================================================
@@ -598,10 +841,12 @@ babBtns.forEach(b=> b.addEventListener('click', ()=> pindahBab(b.dataset.bab)) )
 renderSubnav('A');
 
 /* =========================================================
-   2. TEXT-TO-SPEECH
+   2. TEXT-TO-SPEECH + SUBTITLE
    ========================================================= */
 const synth = window.speechSynthesis;
 let utter = null, suaraID = null, rateVal = 0.95;
+let audioAktif = true, subtitleAktif = false;
+const subtitleEl = document.getElementById('subtitle');
 
 function pilihSuara(){
   const voices = synth.getVoices();
@@ -612,13 +857,22 @@ function pilihSuara(){
 if('speechSynthesis' in window){ pilihSuara(); synth.onvoiceschanged = pilihSuara; }
 
 function ucapkan(teks){
+  if(!audioAktif) return;
   if(!('speechSynthesis' in window) || !teks) return;
   synth.cancel();
   utter = new SpeechSynthesisUtterance(teks);
   utter.lang = 'id-ID'; utter.rate = rateVal; utter.pitch = 1; utter.volume = 1;
   if(suaraID) utter.voice = suaraID;
+  utter.onstart = ()=>{ if(subtitleAktif) tampilSubtitle(teks); };
+  utter.onend = ()=> sembunyiSubtitle();
   synth.speak(utter);
 }
+
+function tampilSubtitle(teks){
+  subtitleEl.textContent = teks;
+  subtitleEl.style.display = 'block';
+}
+function sembunyiSubtitle(){ subtitleEl.style.display = 'none'; }
 
 document.getElementById('btnPlay').addEventListener('click', ()=>{
   const sec = document.querySelector('.sub-page.active') || document.querySelector('.bab-page.active');
@@ -629,7 +883,7 @@ document.getElementById('btnPause').addEventListener('click', ()=>{
   if(synth.speaking && !synth.paused) synth.pause();
   else if(synth.paused) synth.resume();
 });
-document.getElementById('btnStop').addEventListener('click', ()=> synth.cancel());
+document.getElementById('btnStop').addEventListener('click', ()=>{ synth.cancel(); sembunyiSubtitle(); });
 
 const rateEl = document.getElementById('rate');
 const rateValEl = document.getElementById('rateVal');
@@ -639,36 +893,87 @@ rateEl.addEventListener('input', ()=>{
 });
 
 /* =========================================================
-   3. SIMULASI A.2 — MEKANISME PEWARISAN
+   3. TOOLBAR FITUR
+   ========================================================= */
+const tbPlay = document.getElementById('tbPlay');
+const tbPause = document.getElementById('tbPause');
+const tbReplay = document.getElementById('tbReplay');
+const tbPrev = document.getElementById('tbPrev');
+const tbNext = document.getElementById('tbNext');
+const tbFull = document.getElementById('tbFull');
+const tbAudio = document.getElementById('tbAudio');
+const tbSub = document.getElementById('tbSub');
+const menuMateri = document.getElementById('menuMateri');
+
+tbPlay.addEventListener('click', ()=> document.getElementById('btnPlay').click());
+tbPause.addEventListener('click', ()=> document.getElementById('btnPause').click());
+tbReplay.addEventListener('click', ()=>{
+  const sec = document.querySelector('.sub-page.active') || document.querySelector('.bab-page.active');
+  const nar = sec && sec.querySelector('.narr');
+  if(nar) ucapkan(nar.dataset.narasi);
+});
+tbPrev.addEventListener('click', ()=>{
+  const aktif = document.querySelector('nav.bab button.active');
+  const prev = aktif.previousElementSibling;
+  if(prev) prev.click();
+});
+tbNext.addEventListener('click', ()=>{
+  const aktif = document.querySelector('nav.bab button.active');
+  const next = aktif.nextElementSibling;
+  if(next) next.click();
+});
+tbFull.addEventListener('click', ()=>{
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen();
+    tbFull.textContent = '⛶ Exit Fullscreen';
+  } else {
+    document.exitFullscreen();
+    tbFull.textContent = '⛶ Fullscreen';
+  }
+});
+tbAudio.addEventListener('click', ()=>{
+  audioAktif = !audioAktif;
+  tbAudio.classList.toggle('active', audioAktif);
+  tbAudio.textContent = audioAktif ? '🔊 Audio' : '🔇 Audio';
+  if(!audioAktif) synth.cancel();
+});
+tbSub.addEventListener('click', ()=>{
+  subtitleAktif = !subtitleAktif;
+  tbSub.classList.toggle('active', subtitleAktif);
+  if(!subtitleAktif) sembunyiSubtitle();
+});
+menuMateri.addEventListener('change', (e)=>{
+  if(e.target.value){ pindahBab(e.target.value); e.target.value=''; }
+});
+
+/* =========================================================
+   4. SIMULASI A.2 — MEKANISME
    ========================================================= */
 function simMekanisme(){
   const ids = ['mek-induk1','mek-induk2','mek-gamet1','mek-gamet2','mek-zigot','mek-individu'];
   ids.forEach(id=> document.getElementById(id).classList.remove('hl'));
-  ids.forEach((id,i)=>{
-    setTimeout(()=> document.getElementById(id).classList.add('hl'), i*500);
-  });
+  ids.forEach((id,i)=> setTimeout(()=> document.getElementById(id).classList.add('hl'), i*500));
 }
 
 /* =========================================================
-   4. SIMULASI B.1.a — KROMOSOM
+   5. SIMULASI B.1 — KROMOSOM
    ========================================================= */
 function simKromosom(){
-  const parts = document.querySelectorAll('#B1 .kromatid, #B1 .sentromer');
-  parts.forEach((p,i)=>{
+  const parts = ['kr1','kr-sen','kr2'];
+  parts.forEach((id,i)=>{
     setTimeout(()=>{
-      p.style.boxShadow = '0 0 16px var(--gold)';
-      setTimeout(()=> p.style.boxShadow = '', 500);
-    }, i*350);
+      const el = document.getElementById(id);
+      el.style.boxShadow = '0 0 18px var(--gold)';
+      setTimeout(()=> el.style.boxShadow = '', 500);
+    }, i*400);
   });
 }
 
 /* =========================================================
-   5. SIMULASI B.1.b — DNA
+   6. SIMULASI B.2 — DNA + PUTAR 3D
    ========================================================= */
-const dnaData = [
-  ['A','T'],['T','A'],['G','C'],['C','G'],
-  ['A','T'],['G','C'],['T','A'],['C','G']
-];
+const dnaData = [['A','T'],['T','A'],['G','C'],['C','G'],['A','T'],['G','C']];
+let dnaRotate = false;
 function buildDNA(){
   const wrap = document.getElementById('dnaVisual');
   wrap.innerHTML = '';
@@ -694,10 +999,24 @@ function simDNA(){
     }, i*300);
   });
 }
+function putarDNA(){
+  dnaRotate = !dnaRotate;
+  const wrap = document.getElementById('dnaVisual');
+  let angle = 0;
+  if(dnaRotate){
+    const interval = setInterval(()=>{
+      if(!dnaRotate){ clearInterval(interval); return; }
+      angle = (angle + 6) % 360;
+      wrap.style.transform = `rotateY(${angle}deg)`;
+    }, 60);
+  } else {
+    wrap.style.transform = 'rotateY(0deg)';
+  }
+}
 buildDNA();
 
 /* =========================================================
-   6. SIMULASI B.1.c — GEN
+   7. SIMULASI B.3 — GEN
    ========================================================= */
 function simGen(){
   const dna = document.getElementById('gen-dna');
@@ -709,28 +1028,29 @@ function simGen(){
 }
 
 /* =========================================================
-   7. SIMULASI B.1.d — ALEL
+   8. SIMULASI B.4 — ALEL
    ========================================================= */
 function simAlel(){
-  document.querySelectorAll('#B4 .alel').forEach((a,i)=>{
+  ['alel-T','alel-t'].forEach((id,i)=>{
+    const a = document.getElementById(id);
     a.style.opacity = 0;
-    setTimeout(()=>{ a.style.transition='.4s'; a.style.opacity = 1; a.style.color = 'var(--gold)'; }, i*500);
+    setTimeout(()=>{ a.style.transition='.4s'; a.style.opacity = 1; }, i*500);
   });
 }
 
 /* =========================================================
-   8. ISTILAH DASAR
+   9. ISTILAH DASAR
    ========================================================= */
 const istilah = [
-  ['Parental (P)','Induk persilangan'],
-  ['Filial (F)','Keturunan persilangan'],
-  ['Gamet','Sel kelamin (T, t)'],
-  ['Genotipe','Susunan gen (Tt)'],
-  ['Fenotipe','Sifat tampak (tinggi)'],
-  ['Homozigot','Alel sama (TT / tt)'],
-  ['Heterozigot','Alel beda (Tt)'],
-  ['Dominan','Sifat menutupi (T)'],
-  ['Resesif','Sifat tertutupi (t)']
+  ['Parental (P)','Individu induk yang disilangkan'],
+  ['Filial (F)','Keturunan hasil persilangan (F1, F2)'],
+  ['Gamet','Sel reproduksi haploid (meiosis)'],
+  ['Genotipe','Susunan alel (TT, Tt, tt)'],
+  ['Fenotipe','Karakter tampak (tinggi/pendek)'],
+  ['Homozigot','Dua alel sama (TT dominan / tt resesif)'],
+  ['Heterozigot','Dua alel berbeda (Tt)'],
+  ['Dominan','Menutupi alel lain (T)'],
+  ['Resesif','Tertutupi, muncul bila tt']
 ];
 function buildIstilah(){
   const g = document.getElementById('istilahGrid');
@@ -745,7 +1065,7 @@ function buildIstilah(){
 buildIstilah();
 
 /* =========================================================
-   9. SIMULASI D.1 — SEGREGASI
+   10. SIMULASI C.2 — SEGREGASI
    ========================================================= */
 function simSegregasi(){
   const t1 = document.getElementById('seg-t');
@@ -756,7 +1076,7 @@ function simSegregasi(){
 }
 
 /* =========================================================
-   10. SIMULASI D.2 — ASORTASI BEBAS
+   11. SIMULASI C.3 — ASORTASI BEBAS
    ========================================================= */
 function simAsortasi(){
   const ids = ['as-bk1','as-bk2','as-bk3','as-bk4'];
@@ -765,7 +1085,16 @@ function simAsortasi(){
 }
 
 /* =========================================================
-   11. PUNNETT 2×2
+   12. SIMULASI E.2 — GAMET DIHIBRID
+   ========================================================= */
+function simGametDihibrid(){
+  const ids = ['eg-bk1','eg-bk2','eg-bk3','eg-bk4'];
+  ids.forEach(id=> document.getElementById(id).classList.remove('show'));
+  ids.forEach((id,i)=> setTimeout(()=> document.getElementById(id).classList.add('show'), 400 + i*400));
+}
+
+/* =========================================================
+   13. PUNNETT 2×2
    ========================================================= */
 const p2 = document.getElementById('punnett2');
 function buatPunnett2(){
@@ -795,7 +1124,7 @@ function resetPunnett2(){
 buatPunnett2();
 
 /* =========================================================
-   12. PUNNETT 4×4 + BIJI
+   14. PUNNETT 4×4 + BIJI
    ========================================================= */
 const p4 = document.getElementById('punnett4');
 const gamet = ['BK','Bk','bK','bk'];
@@ -833,11 +1162,11 @@ function buatPunnett4(){
 }
 function isiPunnett4(){
   const cells = [...p4.querySelectorAll('.cell:not(.head)')];
-  cells.forEach((c,i)=> setTimeout(()=> c.classList.add('show'), i*90));
+  cells.forEach((c,i)=> setTimeout(()=> c.classList.add('show'), i*80));
   setTimeout(()=>{
     document.getElementById('ratio4').style.display='flex';
     tampilkanBiji();
-  }, cells.length*90+200);
+  }, cells.length*80+200);
 }
 function resetPunnett4(){
   buatPunnett4();
@@ -864,23 +1193,18 @@ function tampilkanBiji(){
 }
 
 /* =========================================================
-   13. KEYBOARD SHORTCUT
+   15. KEYBOARD SHORTCUT
    ========================================================= */
 document.addEventListener('keydown', e=>{
-  if(e.key==='ArrowRight'){
-    const aktif = document.querySelector('nav.bab button.active');
-    const next = aktif.nextElementSibling; if(next) next.click();
-  }
-  if(e.key==='ArrowLeft'){
-    const aktif = document.querySelector('nav.bab button.active');
-    const prev = aktif.previousElementSibling; if(prev) prev.click();
-  }
+  if(e.key==='ArrowRight'){ const n=document.querySelector('nav.bab button.active').nextElementSibling; if(n) n.click(); }
+  if(e.key==='ArrowLeft'){ const p=document.querySelector('nav.bab button.active').previousElementSibling; if(p) p.click(); }
   if(e.key===' '){ e.preventDefault(); document.getElementById('btnPlay').click(); }
-  if(e.key==='Escape'){ synth.cancel(); }
+  if(e.key==='Escape'){ synth.cancel(); sembunyiSubtitle(); }
+  if(e.key==='f'||e.key==='F'){ tbFull.click(); }
 });
 
 /* =========================================================
-   14. NARASI AWAL
+   16. NARASI AWAL
    ========================================================= */
 window.addEventListener('load', ()=>{
   setTimeout(()=>{
