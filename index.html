@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulasi Virtual 3D — Hukum Mendel & Pewarisan Sifat</title>
+<title>Simulasi Virtual Video Pembelajaran — Hukum Mendel & Pewarisan Sifat</title>
 <style>
   :root{
     --navy:#0B1F3A; --teal:#1F7A8C; --white:#F5F7FA; --gold:#C9A227;
@@ -16,60 +16,72 @@
     background:radial-gradient(circle at 20% 10%, #12304f 0%, var(--navy) 45%, #06101f 100%);
     color:var(--white); min-height:100vh; overflow-x:hidden;}
 
-  header{text-align:center; padding:24px 16px 10px; border-bottom:1px solid var(--border);}
-  header h1{font-size:clamp(1.15rem,3vw,1.9rem); letter-spacing:3px; color:var(--gold);
+  header{text-align:center; padding:22px 16px 10px; border-bottom:1px solid var(--border);}
+  header h1{font-size:clamp(1.1rem,3vw,1.85rem); letter-spacing:3px; color:var(--gold);
     text-shadow:0 0 24px rgba(201,162,39,.35); animation:fadeUp .8s ease;}
-  header p{margin-top:6px; font-size:clamp(.78rem,1.5vw,.95rem); opacity:.85;}
+  header p{margin-top:6px; font-size:clamp(.76rem,1.5vw,.92rem); opacity:.85;}
   @keyframes fadeUp{from{opacity:0; transform:translateY(-12px);} to{opacity:1; transform:none;}}
 
-  /* Toolbar fitur */
-  .toolbar{display:flex; justify-content:center; flex-wrap:wrap; gap:6px;
-    padding:8px; background:rgba(0,0,0,.3); border-bottom:1px solid var(--border);
-    position:sticky; top:0; z-index:40; backdrop-filter:blur(8px);}
+  .sticky-stack{position:sticky; top:0; z-index:40; background:rgba(11,31,58,.97);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
+    box-shadow:0 6px 18px rgba(0,0,0,.35);}
+  .toolbar{display:flex; justify-content:center; flex-wrap:wrap; gap:5px;
+    padding:7px; border-bottom:1px solid var(--border);}
   .toolbar button, .toolbar select{
     background:rgba(255,255,255,.06); color:var(--white); border:1px solid var(--border);
-    padding:6px 11px; border-radius:999px; cursor:pointer; font-size:.75rem; transition:.2s;}
+    padding:5px 10px; border-radius:999px; cursor:pointer; font-size:.73rem; transition:.2s;}
   .toolbar button:hover{background:rgba(31,122,140,.4);}
   .toolbar button.active{background:var(--teal); border-color:var(--teal);}
-  .toolbar .gold{background:var(--gold); color:#1a1205;}
-  .toolbar select{background:var(--navy);}
+  .toolbar select{background:var(--navy); max-width:210px;}
 
-  nav.bab{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
-    padding:10px; position:sticky; top:46px; z-index:30;
-    background:rgba(11,31,58,.94); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);}
+  /* Timeline */
+  .timeline-wrap{display:flex; align-items:center; gap:8px; padding:6px 12px;
+    border-bottom:1px solid var(--border); background:rgba(0,0,0,.2);}
+  .timeline-wrap label{font-size:.72rem; opacity:.8; white-space:nowrap;}
+  #timeline{flex:1; accent-color:var(--gold); height:6px;}
+  #tlLabel{font-size:.72rem; color:var(--gold); font-weight:600; min-width:50px; text-align:right;}
+
+  /* Object control bar (3D viewer) */
+  .obj-bar{display:flex; justify-content:center; flex-wrap:wrap; gap:5px;
+    padding:6px; background:rgba(31,122,140,.15); border-bottom:1px solid var(--border);}
+  .obj-bar button{background:rgba(255,255,255,.07); color:var(--white);
+    border:1px solid var(--border); padding:4px 9px; border-radius:8px;
+    cursor:pointer; font-size:.72rem; transition:.2s;}
+  .obj-bar button:hover{background:rgba(31,122,140,.4);}
+  .obj-bar button.active{background:var(--gold); color:#1a1205; font-weight:600;}
+
+  nav.bab{display:flex; flex-wrap:wrap; justify-content:center; gap:5px;
+    padding:7px 10px; border-bottom:1px solid var(--border);}
   nav.bab button{background:transparent; color:var(--white); border:1px solid var(--border);
-    padding:7px 12px; border-radius:999px; cursor:pointer; font-size:.78rem; transition:.25s;}
+    padding:5px 11px; border-radius:999px; cursor:pointer; font-size:.74rem; transition:.25s;}
   nav.bab button:hover{background:rgba(31,122,140,.35);}
   nav.bab button.active{background:var(--teal); border-color:var(--teal);
     box-shadow:0 0 18px rgba(31,122,140,.6);}
 
-  .subnav{display:flex; flex-wrap:wrap; gap:5px; justify-content:center;
-    padding:7px 10px; background:rgba(0,0,0,.2); border-bottom:1px solid var(--border);
-    position:sticky; top:96px; z-index:25;}
+  .subnav{display:flex; flex-wrap:wrap; gap:4px; justify-content:center;
+    padding:5px 10px; border-bottom:1px solid var(--border); background:rgba(0,0,0,.2);}
   .subnav button{background:rgba(255,255,255,.05); color:var(--white);
-    border:1px solid rgba(201,162,39,.25); padding:5px 10px; border-radius:8px;
-    cursor:pointer; font-size:.72rem; transition:.2s;}
+    border:1px solid rgba(201,162,39,.25); padding:4px 9px; border-radius:8px;
+    cursor:pointer; font-size:.7rem; transition:.2s;}
   .subnav button:hover{background:rgba(31,122,140,.3);}
   .subnav button.active{background:var(--gold); color:#1a1205; font-weight:600;}
 
-  .audio-bar{display:flex; justify-content:center; align-items:center; gap:9px;
-    padding:7px; flex-wrap:wrap; background:rgba(0,0,0,.28);
-    border-bottom:1px solid var(--border); position:sticky; top:140px; z-index:22;}
-  .audio-bar label{font-size:.73rem; opacity:.8;}
-  .audio-bar input[type=range]{width:90px; accent-color:var(--gold);}
-  .audio-bar button{background:var(--teal); border:none; color:#fff; padding:5px 11px;
-    border-radius:999px; cursor:pointer; font-size:.73rem; transition:.2s;}
+  .audio-bar{display:flex; justify-content:center; align-items:center; gap:8px;
+    padding:5px; flex-wrap:wrap; background:rgba(0,0,0,.25);}
+  .audio-bar label{font-size:.7rem; opacity:.8;}
+  .audio-bar input[type=range]{width:80px; accent-color:var(--gold);}
+  .audio-bar button{background:var(--teal); border:none; color:#fff; padding:4px 9px;
+    border-radius:999px; cursor:pointer; font-size:.7rem; transition:.2s;}
   .audio-bar button:hover{background:#2a94a8;}
   .audio-bar button.stop{background:#8a3b3b;}
+  .audio-bar #statusNarasi{font-size:.68rem; opacity:.8; margin-left:4px;}
 
-  /* Subtitle overlay */
-  #subtitle{position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
-    max-width:80%; background:rgba(0,0,0,.78); color:#fff; padding:10px 18px;
-    border-radius:12px; font-size:.9rem; text-align:center; display:none; z-index:100;
-    border:1px solid var(--gold); animation:fadeUp .3s ease;}
+  #subtitle{position:fixed; bottom:60px; left:50%; transform:translateX(-50%);
+    max-width:80%; background:rgba(0,0,0,.82); color:#fff; padding:10px 18px;
+    border-radius:12px; font-size:.88rem; text-align:center; display:none; z-index:100;
+    border:1px solid var(--gold); animation:fadeUp .3s ease; pointer-events:none;}
 
-  main{max-width:1150px; margin:0 auto; padding:22px 16px 90px;}
+  main{max-width:1150px; margin:0 auto; padding:20px 16px 90px;}
   .bab-page{display:none;}
   .bab-page.active{display:block; animation:sectionIn .5s ease;}
   .sub-page{display:none;}
@@ -96,58 +108,176 @@
   .btn:hover{background:#2a94a8; transform:translateY(-2px);}
   .btn.gold{background:var(--gold); color:#1a1205;}
 
-  .sim-box{background:rgba(31,122,140,.08); border:1px dashed rgba(201,162,39,.4);
-    border-radius:12px; padding:14px; margin-top:10px;
-    display:flex; flex-direction:column; align-items:center; gap:9px;}
-  .level-row{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; align-items:center;}
-  .node{padding:9px 13px; border-radius:10px; border:1px solid var(--border);
-    background:rgba(255,255,255,.04); font-size:.8rem; text-align:center; transition:.3s;}
-  .node.hl{background:rgba(201,162,39,.3); border-color:var(--gold); transform:scale(1.06);}
-  .arrow-down{font-size:1.1rem; color:var(--gold);}
+  /* ====== 3D VIEWER ====== */
+  .viewer{
+    position:relative; width:100%; height:280px;
+    background:radial-gradient(ellipse at 50% 40%, #123a52 0%, #06101f 80%);
+    border:1px solid var(--border); border-radius:14px;
+    overflow:hidden; cursor:grab; margin-top:10px;
+    perspective:900px; user-select:none;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.6);
+  }
+  .viewer.dragging{cursor:grabbing;}
+  .viewer .stage{
+    position:absolute; top:50%; left:50%;
+    width:100%; height:100%; transform-style:preserve-3d;
+    transition:transform .1s linear;
+  }
+  .viewer .obj{
+    position:absolute; top:50%; left:50%;
+    transform-style:preserve-3d;
+    transform:translate(-50%,-50%);
+  }
+  /* Kromosom 3D viewer */
+  .v-kromosom{display:flex; align-items:center; gap:0; transform:rotateX(-8deg);}
+  .v-kromatid{width:22px; height:120px; border-radius:12px;
+    background:linear-gradient(180deg,#2a94a8 0%, #0d4c5c 50%, #2a94a8 100%);
+    box-shadow:inset -4px 0 8px rgba(0,0,0,.4), inset 4px 0 8px rgba(255,255,255,.15),
+      0 8px 20px rgba(0,0,0,.5); position:relative;}
+  .v-kromatid::before,.v-kromatid::after{content:''; position:absolute; left:2px; right:2px;
+    height:7px; background:rgba(255,255,255,.3); border-radius:2px;}
+  .v-kromatid::before{top:30%;} .v-kromatid::after{bottom:30%;}
+  .v-sentromer{width:18px; height:18px; border-radius:50%; background:var(--gold);
+    margin:0 2px; box-shadow:0 0 14px var(--gold), inset -2px -2px 6px rgba(0,0,0,.5);}
+  .v-telomer{position:absolute; width:22px; height:8px; background:#e0b52e; border-radius:4px;
+    box-shadow:0 0 8px #e0b52e;}
+  .v-telomer.top{top:-4px;} .v-telomer.bot{bottom:-4px;}
 
-  /* DNA 3D-ish */
-  .dna-visual{display:flex; flex-direction:column; gap:4px; align-items:center; margin:10px 0;
-    perspective:800px;}
-  .dna-row{display:flex; gap:8px; align-items:center; font-size:.78rem;
-    transform-style:preserve-3d; transition:transform .3s;}
-  .base{width:32px; height:32px; display:flex; align-items:center; justify-content:center;
-    border-radius:8px; font-weight:700; font-size:.78rem; transition:.3s;
-    box-shadow:0 3px 8px rgba(0,0,0,.4), inset 0 1px 2px rgba(255,255,255,.25);}
-  .base.A{background:linear-gradient(145deg,#e06666,#9e2b2b);}
-  .base.T{background:linear-gradient(145deg,#6fa8dc,#2b4f7a);}
-  .base.G{background:linear-gradient(145deg,#a8d36a,#5a7a2a);}
-  .base.C{background:linear-gradient(145deg,#a88ac9,#4a3a6a);}
-  .dna-row .bond{color:var(--gold); font-weight:700;}
-  .base.pair-hl{box-shadow:0 0 14px var(--gold); transform:scale(1.12);}
+  /* DNA 3D */
+  .v-dna{display:flex; flex-direction:column; gap:5px; align-items:center;}
+  .v-dna-row{display:flex; gap:10px; align-items:center;}
+  .v-base{width:40px; height:40px; border-radius:10px; display:flex;
+    align-items:center; justify-content:center; font-weight:700; font-size:.9rem;
+    box-shadow:0 4px 12px rgba(0,0,0,.5), inset -3px -3px 8px rgba(0,0,0,.3),
+      inset 3px 3px 8px rgba(255,255,255,.2); transition:.3s;}
+  .v-base.A{background:linear-gradient(145deg,#e06666,#9e2b2b);}
+  .v-base.T{background:linear-gradient(145deg,#6fa8dc,#2b4f7a);}
+  .v-base.G{background:linear-gradient(145deg,#a8d36a,#5a7a2a);}
+  .v-base.C{background:linear-gradient(145deg,#a88ac9,#4a3a6a);}
+  .v-dna-row .v-bond{color:var(--gold); font-weight:700; font-size:1rem;}
 
-  /* Kromosom */
-  .kromosom-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; margin:12px 0;}
-  .kromosom{display:flex; justify-content:center; align-items:center; gap:0;}
-  .kromatid{width:18px; height:88px;
-    background:linear-gradient(var(--teal),#0d4c5c); border-radius:10px;
-    position:relative; transition:.3s;
-    box-shadow:inset 0 2px 4px rgba(255,255,255,.15), 0 4px 12px rgba(0,0,0,.4);}
-  .kromatid::before,.kromatid::after{content:''; position:absolute; left:0; right:0;
-    height:5px; background:rgba(255,255,255,.25);}
-  .kromatid::before{top:25%;} .kromatid::after{bottom:25%;}
-  .sentromer{width:14px; height:14px; background:var(--gold); border-radius:50%;
-    margin:0 2px; z-index:2; box-shadow:0 0 10px var(--gold); transition:.3s;}
-  .krom-label{font-size:.73rem; opacity:.85; text-align:center; line-height:1.4;}
+  /* Tanaman 3D */
+  .v-plant{display:flex; flex-direction:column; align-items:center; gap:4px;
+    transform:rotateX(-5deg);}
+  .v-stem{width:8px; border-radius:4px;
+    background:linear-gradient(90deg,#0f4d2a,#2e9e5b,#0f4d2a);
+    box-shadow:0 4px 12px rgba(0,0,0,.4);}
+  .v-stem.tall{height:130px;} .v-stem.short{height:65px;}
+  .v-leaves{display:flex; gap:30px; margin-top:-8px;}
+  .v-leaf{width:32px; height:16px;
+    background:radial-gradient(ellipse at 30% 30%, #4aba6f, #1a6b32);
+    border-radius:50% 0 50% 0; transform:rotate(-20deg);
+    box-shadow:0 3px 8px rgba(0,0,0,.3);}
+  .v-leaf.r{transform:rotate(20deg) scaleX(-1);}
+  .v-pot{width:64px; height:28px; background:linear-gradient(180deg,#7a4f2a,#3a2010);
+    border-radius:0 0 14px 14px; position:relative;
+    box-shadow:0 6px 14px rgba(0,0,0,.5);}
+  .v-pot::before{content:''; position:absolute; top:-4px; left:-4px; right:-4px;
+    height:10px; background:#8a5a2a; border-radius:6px;}
 
-  /* Gamet */
-  .split-visual{display:flex; flex-direction:column; align-items:center; gap:9px; margin:10px 0;}
-  .parent-circle{width:76px; height:76px; border-radius:50%;
-    background:radial-gradient(circle at 30% 30%, #2b7f94, #0d3f4c);
-    border:2px solid var(--teal); display:flex; align-items:center; justify-content:center;
-    font-weight:700; color:var(--gold); box-shadow:0 0 20px rgba(31,122,140,.5);}
-  .gametes{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
-  .gamete{width:48px; height:48px; border-radius:50%;
-    background:radial-gradient(circle at 30% 30%, #e0b52e, #8a6a10);
-    border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:.8rem; transition:.4s; opacity:0; transform:scale(.5);}
-  .gamete.show{opacity:1; transform:scale(1);}
+  /* Biji 3D */
+  .v-seeds{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+    transform:rotateX(-10deg);}
+  .v-seed{width:44px; height:34px; border-radius:50%;
+    box-shadow:0 6px 14px rgba(0,0,0,.5), inset -4px -4px 10px rgba(0,0,0,.3),
+      inset 4px 4px 10px rgba(255,255,255,.2);
+    transition:.4s; animation:seedFloat 3s ease-in-out infinite;}
+  .v-seed:nth-child(2n){animation-delay:.4s;}
+  .v-seed:nth-child(3n){animation-delay:.8s;}
+  @keyframes seedFloat{0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);}}
+  .v-seed.round{background:radial-gradient(circle at 30% 30%, #f5d94a, #b89a10);}
+  .v-seed.wrinkle{background:radial-gradient(circle at 30% 30%, #8bc34a, #4a7a1a);
+    border-radius:40% 60% 55% 45%;}
+  .v-seed.round-green{background:radial-gradient(circle at 30% 30%, #5aa84b, #2a5a1a);}
+  .v-seed.wrinkle-green{background:radial-gradient(circle at 30% 30%, #3e7a32, #1a3a12);
+    border-radius:40% 60% 55% 45%;}
 
-  /* Punnett */
+  /* Label interaktif */
+  .v-label{position:absolute; background:rgba(0,0,0,.85); color:var(--gold);
+    padding:4px 10px; border-radius:6px; font-size:.75rem; font-weight:600;
+    border:1px solid var(--gold); pointer-events:none; opacity:0;
+    transform:translate(-50%,-150%); transition:.2s; white-space:nowrap; z-index:5;}
+  .v-label.show{opacity:1;}
+  .v-part{cursor:pointer; transition:.2s;}
+  .viewer.label-mode .v-part:hover{filter:brightness(1.3); outline:2px solid var(--gold);}
+  .viewer.label-mode .v-part{animation:labelPulse 2s ease-in-out infinite;}
+  @keyframes labelPulse{0%,100%{opacity:1;} 50%{opacity:.85;}}
+
+  /* Zoom indicator */
+  .zoom-indicator{position:absolute; top:8px; right:10px; font-size:.7rem;
+    background:rgba(0,0,0,.6); padding:3px 8px; border-radius:6px;
+    color:var(--gold); z-index:4;}
+
+  .plant{display:flex; flex-direction:column; align-items:center; gap:5px;
+    padding:12px; border-radius:12px; background:rgba(31,122,140,.12);
+    border:1px solid var(--border); transition:.3s;}
+  .plant:hover{transform:translateY(-3px);}
+  .stem{width:6px; background:linear-gradient(var(--green),#0f4d2a); border-radius:3px;
+    animation:grow 1.2s ease;}
+  .stem.tall{height:88px;} .stem.short{height:44px;}
+  @keyframes grow{from{height:0;}}
+  .leaves{display:flex; gap:24px; margin-top:-5px;}
+  .leaf{width:20px; height:11px; background:var(--green);
+    border-radius:50% 0 50% 0; transform:rotate(-20deg);}
+  .leaf.r{transform:rotate(20deg) scaleX(-1);}
+  .pot{width:48px; height:20px; background:#5a3a1f; border-radius:0 0 10px 10px;
+    position:relative;}
+  .pot::before{content:''; position:absolute; top:-3px; left:-3px; right:-3px;
+    height:7px; background:#7a4f2a; border-radius:5px;}
+  .label{font-weight:600; color:var(--gold); font-size:.78rem; text-align:center;}
+
+  .flower{width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 -4px 10px rgba(0,0,0,.2);
+    position:relative; animation:flowerSway 3s ease-in-out infinite;}
+  @keyframes flowerSway{0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(3deg);}}
+  .flower::after{content:''; position:absolute; inset:14px;
+    border-radius:50%; background:rgba(255,255,255,.6);}
+  .flower.red{background:radial-gradient(circle,#ff6b6b,#a01818);}
+  .flower.white{background:radial-gradient(circle,#ffffff,#d0d0d0);}
+  .flower.pink{background:radial-gradient(circle,#ff9ec4,#c2557d);}
+
+  .seeds{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:10px;}
+  .seed{display:flex; flex-direction:column; align-items:center; gap:3px;
+    font-size:.7rem; opacity:.92;}
+  .seed-shape{width:32px; height:24px; border-radius:50%;
+    border:2px solid rgba(0,0,0,.3); box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),
+      0 4px 10px rgba(0,0,0,.4);}
+  .seed-shape.round{background:radial-gradient(circle,#f5d94a,#b89a10);}
+  .seed-shape.wrinkle{background:radial-gradient(circle,#8bc34a,#4a7a1a);
+    border-radius:40% 60% 55% 45%;}
+  .seed-shape.round-green{background:radial-gradient(circle,#5aa84b,#2a5a1a);}
+  .seed-shape.wrinkle-green{background:radial-gradient(circle,#3e7a32,#1a3a12);
+    border-radius:40% 60% 55% 45%;}
+
+  .char-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:9px; margin-top:10px;}
+  .char-item{background:rgba(255,255,255,.04); border:1px solid var(--border);
+    border-radius:10px; padding:9px; text-align:center; font-size:.75rem; transition:.3s;}
+  .char-item:hover{background:rgba(31,122,140,.2); transform:translateY(-2px);}
+  .char-item b{display:block; color:var(--gold); margin-bottom:3px; font-size:.78rem;}
+
+  .homolog{display:flex; flex-direction:column; gap:6px; align-items:center; margin:10px 0;}
+  .chromo-pair{display:flex; gap:6px; align-items:center;}
+  .chromo{width:13px; height:66px; background:linear-gradient(var(--teal),#0d4c5c);
+    border-radius:8px; position:relative; box-shadow:0 3px 8px rgba(0,0,0,.4);}
+  .chromo .alel{position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+    font-weight:700; color:var(--gold); font-size:.8rem;}
+
+  .compare-visual{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:600px){ .compare-visual{grid-template-columns:1fr;} }
+  .compare-col{background:rgba(31,122,140,.1); border:1px solid var(--border);
+    border-radius:12px; padding:12px; text-align:center;}
+  .compare-col h4{color:var(--gold); margin-bottom:8px; font-size:.9rem;}
+
+  footer{text-align:center; padding:20px; font-size:.72rem; opacity:.6;}
+  @media(max-width:520px){
+    .punnett.p4{grid-template-columns:repeat(5,48px);}
+    .cell{height:46px; font-size:.76rem;}
+    .seeds{grid-template-columns:repeat(2,1fr);}
+    #subtitle{bottom:100px;}
+    .viewer{height:240px;}
+  }
   .punnett{display:grid; gap:5px; justify-content:center; margin:12px auto;}
   .punnett.p2{grid-template-columns:repeat(3,62px);}
   .punnett.p4{grid-template-columns:repeat(5,56px);}
@@ -166,131 +296,114 @@
     font-size:.78rem;}
   .ratio b{display:block; font-size:1.2rem; color:var(--gold);}
 
-  /* Tanaman & bunga */
-  .plant{display:flex; flex-direction:column; align-items:center; gap:5px;
-    padding:12px; border-radius:12px; background:rgba(31,122,140,.12);
-    border:1px solid var(--border); transition:.3s;}
-  .plant:hover{transform:translateY(-3px);}
-  .stem{width:6px; background:linear-gradient(var(--green),#0f4d2a); border-radius:3px;}
-  .stem.tall{height:88px;} .stem.short{height:44px;}
-  .leaves{display:flex; gap:24px; margin-top:-5px;}
-  .leaf{width:20px; height:11px; background:var(--green);
-    border-radius:50% 0 50% 0; transform:rotate(-20deg);}
-  .leaf.r{transform:rotate(20deg) scaleX(-1);}
-  .pot{width:48px; height:20px; background:#5a3a1f; border-radius:0 0 10px 10px;
-    position:relative;}
-  .pot::before{content:''; position:absolute; top:-3px; left:-3px; right:-3px;
-    height:7px; background:#7a4f2a; border-radius:5px;}
-  .label{font-weight:600; color:var(--gold); font-size:.78rem; text-align:center;}
-
-  .flower{width:52px; height:52px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 -4px 10px rgba(0,0,0,.2);
-    position:relative;}
-  .flower::after{content:''; position:absolute; inset:14px;
-    border-radius:50%; background:rgba(255,255,255,.6);}
-  .flower.red{background:radial-gradient(circle,#ff6b6b,#a01818);}
-  .flower.white{background:radial-gradient(circle,#ffffff,#d0d0d0);}
-  .flower.pink{background:radial-gradient(circle,#ff9ec4,#c2557d);}
-
-  /* Biji */
-  .seeds{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:10px;}
-  .seed{display:flex; flex-direction:column; align-items:center; gap:3px;
-    font-size:.7rem; opacity:.92;}
-  .seed-shape{width:32px; height:24px; border-radius:50%;
-    border:2px solid rgba(0,0,0,.3); box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),
-      0 4px 10px rgba(0,0,0,.4);}
-  .seed-shape.round{background:radial-gradient(circle,#f5d94a,#b89a10);}
-  .seed-shape.wrinkle{background:radial-gradient(circle,#8bc34a,#4a7a1a);
-    border-radius:40% 60% 55% 45%;}
-  .seed-shape.round-green{background:radial-gradient(circle,#5aa84b,#2a5a1a);}
-  .seed-shape.wrinkle-green{background:radial-gradient(circle,#3e7a32,#1a3a12);
-    border-radius:40% 60% 55% 45%;}
-
-  table.cmp{width:100%; border-collapse:collapse; margin-top:10px; font-size:.82rem;}
-  table.cmp th, table.cmp td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
-  table.cmp th{background:rgba(31,122,140,.3); color:var(--gold);}
-  table.cmp tr:nth-child(even) td{background:rgba(255,255,255,.03);}
-
-  .char-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-    gap:9px; margin-top:10px;}
-  .char-item{background:rgba(255,255,255,.04); border:1px solid var(--border);
-    border-radius:10px; padding:9px; text-align:center; font-size:.75rem; transition:.3s;}
-  .char-item:hover{background:rgba(31,122,140,.2); transform:translateY(-2px);}
-  .char-item b{display:block; color:var(--gold); margin-bottom:3px; font-size:.78rem;}
-
-  .homolog{display:flex; flex-direction:column; gap:6px; align-items:center; margin:10px 0;}
-  .chromo-pair{display:flex; gap:6px; align-items:center;}
-  .chromo{width:13px; height:66px; background:linear-gradient(var(--teal),#0d4c5c);
-    border-radius:8px; position:relative; box-shadow:0 3px 8px rgba(0,0,0,.4);}
-  .chromo .alel{position:absolute; top:-22px; left:50%; transform:translateX(-50%);
-    font-weight:700; color:var(--gold); font-size:.8rem;}
-
-  /* Perbandingan berdampingan */
-  .compare-visual{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  @media(max-width:600px){ .compare-visual{grid-template-columns:1fr;} }
-  .compare-col{background:rgba(31,122,140,.1); border:1px solid var(--border);
-    border-radius:12px; padding:12px; text-align:center;}
-  .compare-col h4{color:var(--gold); margin-bottom:8px; font-size:.9rem;}
-
-  footer{text-align:center; padding:20px; font-size:.72rem; opacity:.6;}
-  @media(max-width:520px){
-    .punnett.p4{grid-template-columns:repeat(5,48px);}
-    .cell{height:46px; font-size:.76rem;}
-    .seeds{grid-template-columns:repeat(2,1fr);}
-    nav.bab, .subnav, .audio-bar, .toolbar{top:auto!important; position:static!important;}
-  }
+  .sim-box{background:rgba(31,122,140,.08); border:1px dashed rgba(201,162,39,.4);
+    border-radius:12px; padding:14px; margin-top:10px;
+    display:flex; flex-direction:column; align-items:center; gap:9px;}
+  .level-row{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; align-items:center;}
+  .node{padding:9px 13px; border-radius:10px; border:1px solid var(--border);
+    background:rgba(255,255,255,.04); font-size:.8rem; text-align:center; transition:.3s;}
+  .node.hl{background:rgba(201,162,39,.3); border-color:var(--gold); transform:scale(1.06);}
+  .arrow-down{font-size:1.1rem; color:var(--gold);}
+  .split-visual{display:flex; flex-direction:column; align-items:center; gap:9px; margin:10px 0;}
+  .parent-circle{width:76px; height:76px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #2b7f94, #0d3f4c);
+    border:2px solid var(--teal); display:flex; align-items:center; justify-content:center;
+    font-weight:700; color:var(--gold); box-shadow:0 0 20px rgba(31,122,140,.5);}
+  .gametes{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .gamete{width:48px; height:48px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #e0b52e, #8a6a10);
+    border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.8rem; transition:.4s; opacity:0; transform:scale(.5);}
+  .gamete.show{opacity:1; transform:scale(1);}
+  .gamete.static{opacity:1; transform:scale(1);}
+  .dna-visual{display:flex; flex-direction:column; gap:4px; align-items:center; margin:10px 0;
+    perspective:800px; transition:transform .2s linear;}
+  .dna-row{display:flex; gap:8px; align-items:center; font-size:.78rem;
+    transform-style:preserve-3d;}
+  .base{width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+    border-radius:8px; font-weight:700; font-size:.78rem; transition:.3s;
+    box-shadow:0 3px 8px rgba(0,0,0,.4), inset 0 1px 2px rgba(255,255,255,.25);}
+  .base.A{background:linear-gradient(145deg,#e06666,#9e2b2b);}
+  .base.T{background:linear-gradient(145deg,#6fa8dc,#2b4f7a);}
+  .base.G{background:linear-gradient(145deg,#a8d36a,#5a7a2a);}
+  .base.C{background:linear-gradient(145deg,#a88ac9,#4a3a6a);}
+  .dna-row .bond{color:var(--gold); font-weight:700;}
+  .base.pair-hl{box-shadow:0 0 14px var(--gold); transform:scale(1.12);}
+  .kromosom-wrap{display:flex; flex-direction:column; align-items:center; gap:4px; margin:12px 0;}
+  .kromosom{display:flex; justify-content:center; align-items:center; gap:0;}
+  .kromatid{width:18px; height:88px;
+    background:linear-gradient(var(--teal),#0d4c5c); border-radius:10px;
+    position:relative; transition:.3s;
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.15), 0 4px 12px rgba(0,0,0,.4);}
+  .kromatid::before,.kromatid::after{content:''; position:absolute; left:0; right:0;
+    height:5px; background:rgba(255,255,255,.25);}
+  .kromatid::before{top:25%;} .kromatid::after{bottom:25%;}
+  .sentromer{width:14px; height:14px; background:var(--gold); border-radius:50%;
+    margin:0 2px; z-index:2; transition:.3s;
+    box-shadow:0 0 10px var(--gold);}
+  .krom-label{font-size:.73rem; opacity:.85; text-align:center; line-height:1.4;}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>SIMULASI VIRTUAL 3D — HUKUM MENDEL &amp; PEWARISAN SIFAT</h1>
-  <p>IPA SMP/MTs Kelas IX (Fase D) · Modul Pembelajaran Interaktif</p>
+  <h1>SIMULASI VIRTUAL VIDEO PEMBELAJARAN 3D</h1>
+  <p>Hukum Mendel &amp; Pewarisan Sifat · IPA SMP/MTs Kelas IX (Fase D)</p>
 </header>
 
-<!-- TOOLBAR FITUR -->
-<div class="toolbar">
-  <button id="tbPlay">▶ Play</button>
-  <button id="tbPause">⏸ Pause</button>
-  <button id="tbReplay">↺ Replay</button>
-  <button id="tbPrev">◀ Prev</button>
-  <button id="tbNext">Next ▶</button>
-  <button id="tbFull">⛶ Fullscreen</button>
-  <button id="tbAudio" class="active">🔊 Audio</button>
-  <button id="tbSub">💬 Subtitle</button>
-  <select id="menuMateri" title="Daftar materi">
-    <option value="">📚 Pilih Materi…</option>
-    <option value="A">A · Konsep Dasar</option>
-    <option value="B">B · Materi Genetik &amp; Istilah</option>
-    <option value="C">C · Hukum Mendel</option>
-    <option value="D">D · Monohibrid</option>
-    <option value="E">E · Dihibrid</option>
-    <option value="F">F · Perbandingan</option>
-    <option value="G">G · Penutup</option>
-  </select>
-</div>
+<div class="sticky-stack">
+  <div class="toolbar">
+    <button id="tbPlay">▶ Play</button>
+    <button id="tbPause">⏸ Pause</button>
+    <button id="tbReplay">↺ Replay</button>
+    <button id="tbPrev">◀ Prev</button>
+    <button id="tbNext">Next ▶</button>
+    <button id="tbFull">⛶ Fullscreen</button>
+    <button id="tbAudio" class="active">🔊 Audio</button>
+    <button id="tbSub">💬 Subtitle</button>
+    <select id="menuMateri" title="Daftar adegan"><option value="">📚 Menu Adegan…</option></select>
+  </div>
 
-<nav class="bab">
-  <button class="active" data-bab="A">A · Konsep Dasar</button>
-  <button data-bab="B">B · Materi Genetik &amp; Istilah</button>
-  <button data-bab="C">C · Hukum Mendel</button>
-  <button data-bab="D">D · Monohibrid</button>
-  <button data-bab="E">E · Dihibrid</button>
-  <button data-bab="F">F · Perbandingan</button>
-  <button data-bab="G">G · Penutup</button>
-</nav>
+  <!-- TIMELINE -->
+  <div class="timeline-wrap">
+    <label>Timeline:</label>
+    <input type="range" id="timeline" min="0" max="15" value="0" step="1">
+    <span id="tlLabel">1 / 16</span>
+  </div>
 
-<div class="subnav" id="subnav"></div>
+  <!-- OBJECT 3D CONTROLS -->
+  <div class="obj-bar">
+    <button id="obRotate" class="active">🔄 Rotate</button>
+    <button id="obZoomIn">🔍+ Zoom In</button>
+    <button id="obZoomOut">🔍− Zoom Out</button>
+    <button id="obPan">✋ Pan</button>
+    <button id="obLabel">🏷 Label</button>
+    <button id="obDetail">🔎 Detail</button>
+    <button id="obReset">↺ Reset</button>
+  </div>
 
-<div class="audio-bar">
-  <label>Narasi:</label>
-  <button id="btnPlay">▶ Putar</button>
-  <button id="btnPause">⏸ Jeda</button>
-  <button id="btnStop" class="stop">⏹ Stop</button>
-  <label>Kecepatan:</label>
-  <input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.95">
-  <span id="rateVal" style="font-size:.72rem;">0.95×</span>
+  <nav class="bab">
+    <button class="active" data-bab="A">A · Konsep Dasar</button>
+    <button data-bab="B">B · Materi Genetik</button>
+    <button data-bab="C">C · Hukum Mendel</button>
+    <button data-bab="D">D · Monohibrid</button>
+    <button data-bab="E">E · Dihibrid</button>
+    <button data-bab="F">F · Perbandingan</button>
+    <button data-bab="G">G · Penutup</button>
+  </nav>
+
+  <div class="subnav" id="subnav"></div>
+
+  <div class="audio-bar">
+    <label>Narasi:</label>
+    <button id="btnPlay">▶ Putar</button>
+    <button id="btnPause">⏸ Jeda</button>
+    <button id="btnStop" class="stop">⏹ Stop</button>
+    <label>Kecepatan:</label>
+    <input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.95">
+    <span id="rateVal" style="font-size:.7rem;">0.95×</span>
+    <span id="statusNarasi"></span>
+  </div>
 </div>
 
 <div id="subtitle"></div>
@@ -365,21 +478,33 @@
   <div class="sub-page active" id="B1">
     <h3>B.1.a Kromosom</h3>
     <div class="card">
-      <p>Kromosom adalah struktur tersusun dari <b>DNA dan protein</b> yang berfungsi mengemas informasi genetik. Terletak di inti sel (nukleus).</p>
-      <div class="sim-box">
-        <div class="kromosom-wrap">
-          <div class="kromosom">
-            <div class="kromatid" id="kr1"></div>
-            <div class="sentromer" id="kr-sen"></div>
-            <div class="kromatid" id="kr2"></div>
+      <p>Kromosom adalah struktur tersusun dari <b>DNA dan protein</b> yang berfungsi mengemas informasi genetik. Terletak di inti sel (nukleus). Manusia memiliki <b>46 kromosom (23 pasang)</b> pada sel tubuh dan <b>23 kromosom</b> pada sel kelamin (gamet).</p>
+
+      <!-- 3D VIEWER KROMOSOM -->
+      <div class="viewer label-mode" id="viewerKrom">
+        <div class="zoom-indicator" id="zoomKrom">100%</div>
+        <div class="stage" id="stageKrom">
+          <div class="obj">
+            <div class="v-kromosom">
+              <div class="v-kromatid v-part" data-label="Kromatid saudara (kiri)">
+                <div class="v-telomer top v-part" data-label="Telomer (ujung atas)"></div>
+                <div class="v-telomer bot v-part" data-label="Telomer (ujung bawah)"></div>
+              </div>
+              <div class="v-sentromer v-part" data-label="Sentromer (penghubung)"></div>
+              <div class="v-kromatid v-part" data-label="Kromatid saudara (kanan)">
+                <div class="v-telomer top v-part" data-label="Telomer (ujung atas)"></div>
+                <div class="v-telomer bot v-part" data-label="Telomer (ujung bawah)"></div>
+              </div>
+            </div>
+            <div class="v-label" id="labelKrom">Kromosom</div>
           </div>
-          <div class="krom-label">Kromatid saudara — Sentromer — Kromatid saudara<br>
-            Ujung: <b style="color:var(--gold)">telomer</b> · Protein: <b style="color:var(--gold)">histon</b></div>
         </div>
-        <button class="btn" onclick="simKromosom()">Tandai Bagian</button>
       </div>
-      <p style="margin-top:10px; font-size:.86rem;"><b style="color:var(--gold)">Fungsi:</b> pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.</p>
-      <div class="narr" data-narasi="Kromosom merupakan struktur yang tersusun dari DNA dan protein serta berfungsi mengemas informasi genetik. Kromosom terletak di dalam inti sel. Struktur kromosom memiliki dua kromatid saudara, sentromer sebagai penghubung, telomer di bagian ujung, dan protein histon yang membantu pengemasan DNA. Fungsi kromosom adalah sebagai pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.">Kromosom = DNA + protein, pembawa gen.</div>
+      <p style="margin-top:8px; font-size:.8rem; opacity:.85; text-align:center;">🖱 Drag untuk memutar · Scroll untuk zoom · Klik bagian untuk label</p>
+
+      <p style="margin-top:10px; font-size:.86rem;"><b style="color:var(--gold)">Struktur:</b> kromatid saudara · sentromer · telomer · protein histon.</p>
+      <p style="font-size:.86rem;"><b style="color:var(--gold)">Fungsi:</b> pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.</p>
+      <div class="narr" data-narasi="Kromosom merupakan struktur yang tersusun dari DNA dan protein serta berfungsi mengemas informasi genetik. Kromosom terletak di dalam inti sel. Struktur kromosom memiliki dua kromatid saudara, sentromer sebagai penghubung, telomer di bagian ujung, dan protein histon yang membantu pengemasan DNA. Manusia memiliki empat puluh enam kromosom atau dua puluh tiga pasang pada sel tubuh, dan dua puluh tiga kromosom pada sel kelamin. Fungsi kromosom adalah sebagai pembawa gen dan penyalur informasi genetik kepada sel anak maupun keturunan.">Kromosom = DNA + protein, pembawa gen.</div>
     </div>
   </div>
 
@@ -387,11 +512,19 @@
     <h3>B.1.b DNA</h3>
     <div class="card">
       <p>DNA (<i>deoxyribonucleic acid</i>) adalah molekul penyimpan informasi genetik, berbentuk <b>heliks ganda</b>.</p>
-      <div class="sim-box">
-        <div class="dna-visual" id="dnaVisual"></div>
-        <button class="btn" onclick="simDNA()">Tampilkan Pasangan Basa</button>
-        <button class="btn gold" onclick="putarDNA()">Putar 3D</button>
+
+      <!-- 3D VIEWER DNA -->
+      <div class="viewer" id="viewerDNA">
+        <div class="zoom-indicator" id="zoomDNA">100%</div>
+        <div class="stage" id="stageDNA">
+          <div class="obj">
+            <div class="v-dna" id="dna3D"></div>
+            <div class="v-label" id="labelDNA">DNA Heliks Ganda</div>
+          </div>
+        </div>
       </div>
+      <p style="margin-top:8px; font-size:.8rem; opacity:.85; text-align:center;">🖱 Drag memutar · Scroll zoom · Klik basa untuk label</p>
+
       <p style="margin-top:10px; font-size:.86rem;">
         <b style="color:var(--gold)">Komponen nukleotida:</b> gula deoksiribosa, fosfat, basa nitrogen.<br>
         <b style="color:var(--gold)">Pasangan basa:</b> A–T dan G–C.<br>
@@ -428,15 +561,16 @@
             <div class="chromo"><span class="alel" id="alel-T">T</span></div>
             <div class="chromo"><span class="alel" id="alel-t">t</span></div>
           </div>
-          <div style="font-size:.78rem; opacity:.85;">Alel dominan (T) &amp; alel resesif (t)</div>
+          <div style="font-size:.78rem; opacity:.85;">Alel dominan (T, huruf kapital) &amp; alel resesif (t, huruf kecil)</div>
         </div>
         <button class="btn" onclick="simAlel()">Tampilkan Alel</button>
       </div>
       <p style="margin-top:10px; font-size:.86rem;">
         <b style="color:var(--gold)">Alel dominan:</b> menentukan fenotipe meskipun hanya satu salinan (contoh: T).<br>
-        <b style="color:var(--gold)">Alel resesif:</b> menghasilkan fenotipe resesif bila kedua alel bersifat resesif (contoh: tt).
+        <b style="color:var(--gold)">Alel resesif:</b> menghasilkan fenotipe resesif bila kedua alel bersifat resesif (contoh: tt).<br>
+        <b style="color:var(--gold)">Penulisan:</b> dominan = huruf kapital, resesif = huruf kecil.
       </p>
-      <div class="narr" data-narasi="Alel adalah bentuk atau variasi alternatif dari suatu gen yang berada pada lokus yang sama pada kromosom homolog. Alel dominan dapat menentukan fenotipe pada kondisi dominansi penuh meskipun hanya terdapat satu salinan. Alel resesif menghasilkan fenotipe resesif apabila kedua alel dalam pasangan tersebut bersifat resesif. Contohnya alel T untuk batang tinggi dan alel t untuk batang pendek pada tanaman kacang ercis.">Alel = variasi gen pada lokus sama.</div>
+      <div class="narr" data-narasi="Alel adalah bentuk atau variasi alternatif dari suatu gen yang berada pada lokus yang sama pada kromosom homolog. Alel dominan dapat menentukan fenotipe pada kondisi dominansi penuh meskipun hanya terdapat satu salinan, ditulis dengan huruf kapital. Alel resesif menghasilkan fenotipe resesif apabila kedua alel dalam pasangan tersebut bersifat resesif, ditulis dengan huruf kecil. Contohnya alel T untuk batang tinggi dan alel t untuk batang pendek pada tanaman kacang ercis.">Alel = variasi gen pada lokus sama.</div>
     </div>
   </div>
 
@@ -463,7 +597,7 @@
     <h3>B.2 Istilah Dasar Genetika</h3>
     <div class="card">
       <div class="char-grid" id="istilahGrid"></div>
-      <div class="narr" data-narasi="Istilah dasar genetika meliputi Parental atau P, yaitu individu induk yang disilangkan. Filial atau F, yaitu generasi keturunan hasil persilangan; F1 adalah keturunan pertama dan F2 adalah keturunan kedua. Gamet adalah sel reproduksi haploid yang membawa satu set kromosom, dibentuk melalui meiosis. Genotipe adalah susunan alel yang dimiliki individu, misalnya TT, Tt, dan tt. Fenotipe adalah karakter yang dapat diamati, misalnya batang tinggi atau pendek. Homozigot adalah kondisi ketika dua alel sama, yaitu homozigot dominan TT dan homozigot resesif tt. Heterozigot adalah kondisi ketika dua alel berbeda, misalnya Tt. Dominan dan resesif menjelaskan hubungan kedua alel terhadap sifat yang muncul.">Istilah dasar genetika.</div>
+      <div class="narr" data-narasi="Istilah dasar genetika meliputi Parental atau P, yaitu individu induk yang disilangkan. Filial atau F, yaitu generasi keturunan hasil persilangan; F1 adalah keturunan pertama dan F2 adalah keturunan kedua. Gamet adalah sel reproduksi haploid yang membawa satu set kromosom, dibentuk melalui meiosis. Genotipe adalah susunan alel yang dimiliki individu, misalnya TT, Tt, dan tt. Fenotipe adalah karakter yang dapat diamati, misalnya batang tinggi atau pendek. Homozigot adalah kondisi ketika dua alel sama, yaitu homozigot dominan TT dan homozigot resesif tt. Heterozigot adalah kondisi ketika dua alel berbeda, misalnya Tt. Dominan dan resesif menjelaskan hubungan kedua alel terhadap sifat yang muncul. Contohnya TT dan Tt sama-sama berfenotipe tinggi, sedangkan tt berfenotipe pendek.">Istilah dasar genetika.</div>
     </div>
   </div>
 </div>
@@ -518,7 +652,7 @@
   <div class="sub-page" id="C3">
     <h3>C.3 Hukum Mendel II — Hukum Asortasi Bebas</h3>
     <div class="card">
-      <p>Alel dari gen berbeda dapat <b>dikelompokkan secara bebas</b> saat gamet dibentuk, apabila kedua gen berasortasi bebas.</p>
+      <p>Alel dari gen berbeda dapat <b>dikelompokkan secara bebas</b> saat gamet dibentuk, apabila kedua gen berasortasi bebas (tidak terpaut atau terpaut cukup jauh).</p>
       <div class="sim-box">
         <div class="split-visual">
           <div class="parent-circle">BbKk</div>
@@ -547,7 +681,10 @@
           <div class="split-visual" style="margin-top:8px;">
             <div class="parent-circle" style="width:56px;height:56px;font-size:.85rem;">Tt</div>
             <div class="arrow-down">↓</div>
-            <div class="gametes"><div class="gamete show" style="width:38px;height:38px;font-size:.75rem;">T</div><div class="gamete show" style="width:38px;height:38px;font-size:.75rem;">t</div></div>
+            <div class="gametes">
+              <div class="gamete static" style="width:38px;height:38px;font-size:.75rem;">T</div>
+              <div class="gamete static" style="width:38px;height:38px;font-size:.75rem;">t</div>
+            </div>
           </div>
         </div>
         <div class="compare-col">
@@ -557,10 +694,10 @@
             <div class="parent-circle" style="width:56px;height:56px;font-size:.78rem;">BbKk</div>
             <div class="arrow-down">↓</div>
             <div class="gametes" style="flex-wrap:wrap;gap:6px;">
-              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">BK</div>
-              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">Bk</div>
-              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">bK</div>
-              <div class="gamete show" style="width:36px;height:36px;font-size:.7rem;">bk</div>
+              <div class="gamete static" style="width:36px;height:36px;font-size:.7rem;">BK</div>
+              <div class="gamete static" style="width:36px;height:36px;font-size:.7rem;">Bk</div>
+              <div class="gamete static" style="width:36px;height:36px;font-size:.7rem;">bK</div>
+              <div class="gamete static" style="width:36px;height:36px;font-size:.7rem;">bk</div>
             </div>
           </div>
         </div>
@@ -616,8 +753,9 @@
         <div><b>1 tt</b>pendek (25%)</div>
       </div>
       <p style="margin-top:12px; text-align:center; color:var(--gold); font-weight:600;">Rasio genotipe 1 : 2 : 1 · Rasio fenotipe 3 : 1</p>
+      <p style="margin-top:6px; text-align:center; font-size:.85rem;">Persentase fenotipe: <b style="color:var(--green)">75% tinggi</b> : <b style="color:var(--red)">25% pendek</b></p>
       <p style="margin-top:8px; font-size:.84rem; opacity:.88; text-align:center;">Hasil persilangan merupakan <b>peluang</b>, bukan kepastian jumlah pada keturunan nyata.</p>
-      <div class="narr" data-narasi="Persilangan generasi kedua atau F2 antara Tt dan Tt menghasilkan gamet T dan t dari masing-masing induk. Diagram Punnett dua kali dua menghasilkan TT, Tt, Tt, dan tt. Rasio genotipe adalah satu TT banding dua Tt banding satu tt. Rasio fenotipe adalah tiga tinggi banding satu pendek. Peluang TT dua puluh lima persen, Tt lima puluh persen, dan tt dua puluh lima persen. Hasil persilangan merupakan peluang, bukan kepastian jumlah setiap sifat pada keturunan nyata.">F2: 3 tinggi : 1 pendek.</div>
+      <div class="narr" data-narasi="Persilangan generasi kedua atau F2 antara Tt dan Tt menghasilkan gamet T dan t dari masing-masing induk. Diagram Punnett dua kali dua menghasilkan TT, Tt, Tt, dan tt. Rasio genotipe adalah satu TT banding dua Tt banding satu tt. Rasio fenotipe adalah tiga tinggi banding satu pendek, atau tujuh puluh lima persen tinggi dan dua puluh lima persen pendek. Peluang TT dua puluh lima persen, Tt lima puluh persen, dan tt dua puluh lima persen. Hasil persilangan merupakan peluang, bukan kepastian jumlah setiap sifat pada keturunan nyata.">F2: 3 tinggi : 1 pendek (75% : 25%).</div>
     </div>
   </div>
 
@@ -651,12 +789,18 @@
       <p>Persilangan dihibrid mengamati <b>dua karakter berbeda</b> secara bersamaan.</p>
       <span class="tag">B = bulat (dominan)</span><span class="tag">b = keriput (resesif)</span>
       <span class="tag">K = kuning (dominan)</span><span class="tag">k = hijau (resesif)</span>
-      <div class="seeds" style="margin-top:12px;">
-        <div class="seed"><div class="seed-shape round"></div>Bulat Kuning</div>
-        <div class="seed"><div class="seed-shape round-green"></div>Bulat Hijau</div>
-        <div class="seed"><div class="seed-shape wrinkle"></div>Keriput Kuning</div>
-        <div class="seed"><div class="seed-shape wrinkle-green"></div>Keriput Hijau</div>
+
+      <!-- 3D VIEWER BIJI -->
+      <div class="viewer" id="viewerSeed">
+        <div class="zoom-indicator" id="zoomSeed">100%</div>
+        <div class="stage" id="stageSeed">
+          <div class="obj">
+            <div class="v-seeds" id="seeds3D"></div>
+          </div>
+        </div>
       </div>
+      <p style="margin-top:8px; font-size:.8rem; opacity:.85; text-align:center;">🖱 Drag memutar · Scroll zoom</p>
+
       <div class="narr" data-narasi="Persilangan dihibrid adalah persilangan yang mengamati dua karakter berbeda secara bersamaan. Contohnya pada tanaman kacang ercis, bentuk biji dengan B untuk bulat yang dominan dan b untuk keriput yang resesif, serta warna biji dengan K untuk kuning yang dominan dan k untuk hijau yang resesif.">Dihibrid = dua karakter.</div>
     </div>
   </div>
@@ -735,7 +879,7 @@
             <li>2 jenis gamet tiap induk</li>
             <li>Punnett 2 × 2</li>
             <li>Genotipe 1 : 2 : 1</li>
-            <li>Fenotipe 3 : 1</li>
+            <li>Fenotipe 3 : 1 (75% : 25%)</li>
           </ul>
         </div>
         <div class="compare-col">
@@ -774,7 +918,7 @@
 
 </main>
 
-<footer>Simulasi Virtual 3D · Hukum Mendel &amp; Pewarisan Sifat · IPA SMP/MTs Kelas IX</footer>
+<footer>Simulasi Virtual Video Pembelajaran 3D · Hukum Mendel &amp; Pewarisan Sifat · IPA SMP/MTs Kelas IX</footer>
 
 <script>
 /* =========================================================
@@ -790,6 +934,13 @@ const SUBBAB = {
   F: [['F1','Perbandingan']],
   G: [['G1','Rangkuman']]
 };
+const LABEL_BAB = {
+  A:'A · Konsep Dasar', B:'B · Materi Genetik', C:'C · Hukum Mendel',
+  D:'D · Monohibrid', E:'E · Dihibrid', F:'F · Perbandingan', G:'G · Penutup'
+};
+// Urutan linear semua sub-bab untuk timeline
+const ORDER = [];
+Object.keys(SUBBAB).forEach(b=> SUBBAB[b].forEach(([id])=> ORDER.push(id)) );
 
 /* =========================================================
    1. NAVIGASI BAB + SUB-BAB
@@ -797,6 +948,11 @@ const SUBBAB = {
 const babBtns = document.querySelectorAll('nav.bab button');
 const babPages = document.querySelectorAll('.bab-page');
 const subnavEl = document.getElementById('subnav');
+const menuMateri = document.getElementById('menuMateri');
+const timeline = document.getElementById('timeline');
+const tlLabel = document.getElementById('tlLabel');
+
+timeline.max = ORDER.length - 1;
 
 function renderSubnav(bab){
   subnavEl.innerHTML = '';
@@ -811,6 +967,30 @@ function renderSubnav(bab){
     b.addEventListener('click', ()=> pindahSub(id));
     subnavEl.appendChild(b);
   });
+}
+
+function isiMenuMateri(){
+  menuMateri.innerHTML = '<option value="">📚 Menu Adegan…</option>';
+  Object.keys(SUBBAB).forEach(bab=>{
+    const group = document.createElement('optgroup');
+    group.label = LABEL_BAB[bab];
+    SUBBAB[bab].forEach(([id,label])=>{
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = '  ' + id + ' · ' + label;
+      group.appendChild(opt);
+    });
+    menuMateri.appendChild(group);
+  });
+}
+isiMenuMateri();
+
+function updateTimeline(subId){
+  const idx = ORDER.indexOf(subId);
+  if(idx >= 0){
+    timeline.value = idx;
+    tlLabel.textContent = (idx+1) + ' / ' + ORDER.length;
+  }
 }
 
 function pindahBab(bab){
@@ -829,7 +1009,12 @@ function pindahSub(subId, narrate=true){
   const bab = subId[0];
   document.querySelectorAll('.bab-page').forEach(p=>p.classList.toggle('active', p.id==='bab-'+bab));
   document.querySelectorAll('.sub-page').forEach(p=>p.classList.toggle('active', p.id===subId));
+  // sync nav bab aktif
+  babBtns.forEach(b=>b.classList.toggle('active', b.dataset.bab===bab));
+  // sync subnav
+  renderSubnav(bab);
   subnavEl.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.sub===subId));
+  updateTimeline(subId);
   if(narrate){
     const sec = document.getElementById(subId);
     const nar = sec && sec.querySelector('.narr');
@@ -839,14 +1024,22 @@ function pindahSub(subId, narrate=true){
 
 babBtns.forEach(b=> b.addEventListener('click', ()=> pindahBab(b.dataset.bab)) );
 renderSubnav('A');
+updateTimeline('A1');
+
+/* Timeline slider → pindah sub */
+timeline.addEventListener('input', ()=>{
+  const idx = parseInt(timeline.value);
+  if(ORDER[idx]) pindahSub(ORDER[idx]);
+});
 
 /* =========================================================
-   2. TEXT-TO-SPEECH + SUBTITLE
+   2. TEXT-TO-SPEECH + SUBTITLE + STATUS
    ========================================================= */
 const synth = window.speechSynthesis;
 let utter = null, suaraID = null, rateVal = 0.95;
-let audioAktif = true, subtitleAktif = false;
+let audioAktif = true, subtitleAktif = false, interaksiUser = false;
 const subtitleEl = document.getElementById('subtitle');
+const statusEl = document.getElementById('statusNarasi');
 
 function pilihSuara(){
   const voices = synth.getVoices();
@@ -856,40 +1049,51 @@ function pilihSuara(){
 }
 if('speechSynthesis' in window){ pilihSuara(); synth.onvoiceschanged = pilihSuara; }
 
+function setStatus(t){ statusEl.textContent = t; }
+
 function ucapkan(teks){
-  if(!audioAktif) return;
-  if(!('speechSynthesis' in window) || !teks) return;
+  if(!audioAktif){ setStatus('🔇 Audio nonaktif'); return; }
+  if(!('speechSynthesis' in window) || !teks){ setStatus('⚠ Narasi tidak tersedia'); return; }
+  if(!interaksiUser){ setStatus('▶ Klik Play untuk narasi'); return; }
   synth.cancel();
   utter = new SpeechSynthesisUtterance(teks);
   utter.lang = 'id-ID'; utter.rate = rateVal; utter.pitch = 1; utter.volume = 1;
   if(suaraID) utter.voice = suaraID;
-  utter.onstart = ()=>{ if(subtitleAktif) tampilSubtitle(teks); };
-  utter.onend = ()=> sembunyiSubtitle();
+  utter.onstart = ()=>{ setStatus('▶ Membaca…'); if(subtitleAktif) tampilSubtitle(teks); };
+  utter.onend = ()=>{ setStatus('✔ Selesai'); sembunyiSubtitle(); };
+  utter.onerror = ()=>{ setStatus('⚠ Gagal memutar narasi'); };
   synth.speak(utter);
 }
 
-function tampilSubtitle(teks){
-  subtitleEl.textContent = teks;
-  subtitleEl.style.display = 'block';
-}
+function tampilSubtitle(teks){ subtitleEl.textContent = teks; subtitleEl.style.display = 'block'; }
 function sembunyiSubtitle(){ subtitleEl.style.display = 'none'; }
 
 document.getElementById('btnPlay').addEventListener('click', ()=>{
+  interaksiUser = true;
   const sec = document.querySelector('.sub-page.active') || document.querySelector('.bab-page.active');
   const nar = sec && sec.querySelector('.narr');
   if(nar) ucapkan(nar.dataset.narasi);
 });
 document.getElementById('btnPause').addEventListener('click', ()=>{
-  if(synth.speaking && !synth.paused) synth.pause();
-  else if(synth.paused) synth.resume();
+  interaksiUser = true;
+  if(synth.speaking && !synth.paused){ synth.pause(); setStatus('⏸ Dijeda'); }
+  else if(synth.paused){ synth.resume(); setStatus('▶ Lanjut'); }
 });
-document.getElementById('btnStop').addEventListener('click', ()=>{ synth.cancel(); sembunyiSubtitle(); });
+document.getElementById('btnStop').addEventListener('click', ()=>{
+  interaksiUser = true;
+  synth.cancel(); setStatus('⏹ Berhenti'); sembunyiSubtitle();
+});
 
 const rateEl = document.getElementById('rate');
 const rateValEl = document.getElementById('rateVal');
 rateEl.addEventListener('input', ()=>{
   rateVal = parseFloat(rateEl.value);
   rateValEl.textContent = rateVal.toFixed(2)+'×';
+  if(synth.speaking){
+    const sec = document.querySelector('.sub-page.active') || document.querySelector('.bab-page.active');
+    const nar = sec && sec.querySelector('.narr');
+    if(nar) ucapkan(nar.dataset.narasi);
+  }
 });
 
 /* =========================================================
@@ -903,24 +1107,26 @@ const tbNext = document.getElementById('tbNext');
 const tbFull = document.getElementById('tbFull');
 const tbAudio = document.getElementById('tbAudio');
 const tbSub = document.getElementById('tbSub');
-const menuMateri = document.getElementById('menuMateri');
 
 tbPlay.addEventListener('click', ()=> document.getElementById('btnPlay').click());
 tbPause.addEventListener('click', ()=> document.getElementById('btnPause').click());
 tbReplay.addEventListener('click', ()=>{
+  interaksiUser = true;
   const sec = document.querySelector('.sub-page.active') || document.querySelector('.bab-page.active');
   const nar = sec && sec.querySelector('.narr');
   if(nar) ucapkan(nar.dataset.narasi);
 });
 tbPrev.addEventListener('click', ()=>{
-  const aktif = document.querySelector('nav.bab button.active');
-  const prev = aktif.previousElementSibling;
-  if(prev) prev.click();
+  const cur = document.querySelector('.sub-page.active');
+  if(!cur) return;
+  const idx = ORDER.indexOf(cur.id);
+  if(idx > 0) pindahSub(ORDER[idx-1]);
 });
 tbNext.addEventListener('click', ()=>{
-  const aktif = document.querySelector('nav.bab button.active');
-  const next = aktif.nextElementSibling;
-  if(next) next.click();
+  const cur = document.querySelector('.sub-page.active');
+  if(!cur) return;
+  const idx = ORDER.indexOf(cur.id);
+  if(idx >= 0 && idx < ORDER.length-1) pindahSub(ORDER[idx+1]);
 });
 tbFull.addEventListener('click', ()=>{
   if(!document.fullscreenElement){
@@ -931,11 +1137,15 @@ tbFull.addEventListener('click', ()=>{
     tbFull.textContent = '⛶ Fullscreen';
   }
 });
+document.addEventListener('fullscreenchange', ()=>{
+  tbFull.textContent = document.fullscreenElement ? '⛶ Exit Fullscreen' : '⛶ Fullscreen';
+});
 tbAudio.addEventListener('click', ()=>{
   audioAktif = !audioAktif;
   tbAudio.classList.toggle('active', audioAktif);
   tbAudio.textContent = audioAktif ? '🔊 Audio' : '🔇 Audio';
-  if(!audioAktif) synth.cancel();
+  if(!audioAktif){ synth.cancel(); sembunyiSubtitle(); setStatus('🔇 Audio nonaktif'); }
+  else setStatus('🔊 Audio aktif');
 });
 tbSub.addEventListener('click', ()=>{
   subtitleAktif = !subtitleAktif;
@@ -943,7 +1153,8 @@ tbSub.addEventListener('click', ()=>{
   if(!subtitleAktif) sembunyiSubtitle();
 });
 menuMateri.addEventListener('change', (e)=>{
-  if(e.target.value){ pindahBab(e.target.value); e.target.value=''; }
+  const val = e.target.value;
+  if(val){ interaksiUser = true; pindahSub(val); e.target.value=''; }
 });
 
 /* =========================================================
@@ -956,67 +1167,189 @@ function simMekanisme(){
 }
 
 /* =========================================================
-   5. SIMULASI B.1 — KROMOSOM
+   5. 3D VIEWER — KROMOSOM
    ========================================================= */
-function simKromosom(){
-  const parts = ['kr1','kr-sen','kr2'];
-  parts.forEach((id,i)=>{
-    setTimeout(()=>{
-      const el = document.getElementById(id);
-      el.style.boxShadow = '0 0 18px var(--gold)';
-      setTimeout(()=> el.style.boxShadow = '', 500);
-    }, i*400);
+function initViewer(viewerId, stageId, zoomLabelId){
+  const viewer = document.getElementById(viewerId);
+  const stage = document.getElementById(stageId);
+  const zoomLabel = document.getElementById(zoomLabelId);
+  let rotX = -8, rotY = 0, zoom = 1, panX = 0, panY = 0;
+  let dragging = false, lastX = 0, lastY = 0, mode = 'rotate';
+
+  function apply(){
+    stage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${zoom}) translate(${panX}px,${panY}px)`;
+    zoomLabel.textContent = Math.round(zoom*100) + '%';
+  }
+  apply();
+
+  viewer.addEventListener('mousedown', e=>{
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    viewer.classList.add('dragging');
   });
+  window.addEventListener('mouseup', ()=>{ dragging = false; viewer.classList.remove('dragging'); });
+  window.addEventListener('mousemove', e=>{
+    if(!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if(mode === 'rotate'){
+      rotY += dx * 0.6;
+      rotX -= dy * 0.6;
+      rotX = Math.max(-80, Math.min(80, rotX));
+    } else if(mode === 'pan'){
+      panX += dx; panY += dy;
+    }
+    apply();
+  });
+  viewer.addEventListener('wheel', e=>{
+    e.preventDefault();
+    zoom += (e.deltaY < 0 ? 0.1 : -0.1);
+    zoom = Math.max(0.4, Math.min(3, zoom));
+    apply();
+  }, {passive:false});
+
+  // Touch
+  let touchStartDist = 0;
+  viewer.addEventListener('touchstart', e=>{
+    if(e.touches.length === 1){
+      dragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+    } else if(e.touches.length === 2){
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      touchStartDist = Math.hypot(dx,dy);
+    }
+  }, {passive:true});
+  viewer.addEventListener('touchmove', e=>{
+    if(e.touches.length === 1 && dragging){
+      const dx = e.touches[0].clientX - lastX;
+      const dy = e.touches[0].clientY - lastY;
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+      if(mode === 'rotate'){ rotY += dx*0.6; rotX -= dy*0.6; rotX = Math.max(-80, Math.min(80, rotX)); }
+      else { panX += dx; panY += dy; }
+      apply();
+    } else if(e.touches.length === 2){
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx,dy);
+      if(touchStartDist){ zoom += (dist - touchStartDist) * 0.005; zoom = Math.max(0.4, Math.min(3, zoom)); apply(); }
+      touchStartDist = dist;
+    }
+  }, {passive:true});
+  viewer.addEventListener('touchend', ()=>{ dragging = false; touchStartDist = 0; });
+
+  return {
+    setMode(m){ mode = m; },
+    zoomIn(){ zoom = Math.min(3, zoom + 0.2); apply(); },
+    zoomOut(){ zoom = Math.max(0.4, zoom - 0.2); apply(); },
+    reset(){ rotX=-8; rotY=0; zoom=1; panX=0; panY=0; apply(); }
+  };
 }
 
+const viewerKrom = initViewer('viewerKrom','stageKrom','zoomKrom');
+const viewerDNA  = initViewer('viewerDNA','stageDNA','zoomDNA');
+const viewerSeed = initViewer('viewerSeed','stageSeed','zoomSeed');
+
+/* Label interaktif: klik bagian → tampil tooltip */
+function aktifkanLabel(viewerId){
+  const viewer = document.getElementById(viewerId);
+  viewer.querySelectorAll('.v-part').forEach(part=>{
+    part.addEventListener('click', e=>{
+      e.stopPropagation();
+      const label = viewer.querySelector('.v-label');
+      if(label){
+        label.textContent = part.dataset.label || '';
+        const r = part.getBoundingClientRect();
+        const vr = viewer.getBoundingClientRect();
+        label.style.left = (r.left - vr.left + r.width/2) + 'px';
+        label.style.top = (r.top - vr.top) + 'px';
+        label.classList.add('show');
+        setTimeout(()=> label.classList.remove('show'), 2000);
+      }
+    });
+  });
+}
+aktifkanLabel('viewerKrom');
+
 /* =========================================================
-   6. SIMULASI B.2 — DNA + PUTAR 3D
+   6. OBJECT CONTROLS
+   ========================================================= */
+let objMode = 'rotate';
+const obRotate = document.getElementById('obRotate');
+const obPan = document.getElementById('obPan');
+const obLabel = document.getElementById('obLabel');
+
+obRotate.addEventListener('click', ()=>{
+  objMode = 'rotate'; obRotate.classList.add('active'); obPan.classList.remove('active');
+  viewerKrom.setMode('rotate'); viewerDNA.setMode('rotate'); viewerSeed.setMode('rotate');
+});
+obPan.addEventListener('click', ()=>{
+  objMode = 'pan'; obPan.classList.add('active'); obRotate.classList.remove('active');
+  viewerKrom.setMode('pan'); viewerDNA.setMode('pan'); viewerSeed.setMode('pan');
+});
+document.getElementById('obZoomIn').addEventListener('click', ()=>{
+  viewerKrom.zoomIn(); viewerDNA.zoomIn(); viewerSeed.zoomIn();
+});
+document.getElementById('obZoomOut').addEventListener('click', ()=>{
+  viewerKrom.zoomOut(); viewerDNA.zoomOut(); viewerSeed.zoomOut();
+});
+obLabel.addEventListener('click', ()=>{
+  obLabel.classList.toggle('active');
+  document.querySelectorAll('.viewer').forEach(v=> v.classList.toggle('label-mode'));
+});
+document.getElementById('obDetail').addEventListener('click', ()=>{
+  viewerKrom.zoomIn(); viewerKrom.zoomIn(); viewerDNA.zoomIn(); viewerDNA.zoomIn(); viewerSeed.zoomIn(); viewerSeed.zoomIn();
+});
+document.getElementById('obReset').addEventListener('click', ()=>{
+  viewerKrom.reset(); viewerDNA.reset(); viewerSeed.reset();
+});
+
+/* =========================================================
+   7. DNA 3D — build
    ========================================================= */
 const dnaData = [['A','T'],['T','A'],['G','C'],['C','G'],['A','T'],['G','C']];
-let dnaRotate = false;
-function buildDNA(){
-  const wrap = document.getElementById('dnaVisual');
+function buildDNA3D(){
+  const wrap = document.getElementById('dna3D');
   wrap.innerHTML = '';
-  dnaData.forEach(pair=>{
+  dnaData.forEach((pair,i)=>{
     const row = document.createElement('div');
-    row.className = 'dna-row';
+    row.className = 'v-dna-row';
     const b1 = document.createElement('div');
-    b1.className = 'base ' + pair[0]; b1.textContent = pair[0];
-    const bond = document.createElement('span'); bond.className='bond'; bond.textContent='—';
+    b1.className = 'v-base ' + pair[0] + ' v-part';
+    b1.dataset.label = 'Basa ' + pair[0];
+    b1.textContent = pair[0];
+    const bond = document.createElement('span'); bond.className='v-bond'; bond.textContent='—';
     const b2 = document.createElement('div');
-    b2.className = 'base ' + pair[1]; b2.textContent = pair[1];
+    b2.className = 'v-base ' + pair[1] + ' v-part';
+    b2.dataset.label = 'Basa ' + pair[1];
+    b2.textContent = pair[1];
     row.append(b1,bond,b2);
     wrap.appendChild(row);
   });
 }
-function simDNA(){
-  buildDNA();
-  const rows = document.querySelectorAll('#dnaVisual .dna-row');
-  rows.forEach((r,i)=>{
-    setTimeout(()=>{
-      r.querySelectorAll('.base').forEach(b=> b.classList.add('pair-hl'));
-      setTimeout(()=> r.querySelectorAll('.base').forEach(b=> b.classList.remove('pair-hl')), 450);
-    }, i*300);
-  });
-}
-function putarDNA(){
-  dnaRotate = !dnaRotate;
-  const wrap = document.getElementById('dnaVisual');
-  let angle = 0;
-  if(dnaRotate){
-    const interval = setInterval(()=>{
-      if(!dnaRotate){ clearInterval(interval); return; }
-      angle = (angle + 6) % 360;
-      wrap.style.transform = `rotateY(${angle}deg)`;
-    }, 60);
-  } else {
-    wrap.style.transform = 'rotateY(0deg)';
-  }
-}
-buildDNA();
+buildDNA3D();
+aktifkanLabel('viewerDNA');
 
 /* =========================================================
-   7. SIMULASI B.3 — GEN
+   8. BIJI 3D — build
+   ========================================================= */
+function buildSeeds3D(){
+  const wrap = document.getElementById('seeds3D');
+  wrap.innerHTML = '';
+  const data = [
+    ['round','Bulat Kuning'],
+    ['round-green','Bulat Hijau'],
+    ['wrinkle','Keriput Kuning'],
+    ['wrinkle-green','Keriput Hijau']
+  ];
+  data.forEach(([cls])=>{
+    const d = document.createElement('div');
+    d.className = 'v-seed ' + cls;
+    wrap.appendChild(d);
+  });
+}
+buildSeeds3D();
+
+/* =========================================================
+   9. SIMULASI B.3 — GEN
    ========================================================= */
 function simGen(){
   const dna = document.getElementById('gen-dna');
@@ -1028,7 +1361,7 @@ function simGen(){
 }
 
 /* =========================================================
-   8. SIMULASI B.4 — ALEL
+   10. SIMULASI B.4 — ALEL
    ========================================================= */
 function simAlel(){
   ['alel-T','alel-t'].forEach((id,i)=>{
@@ -1039,7 +1372,7 @@ function simAlel(){
 }
 
 /* =========================================================
-   9. ISTILAH DASAR
+   11. ISTILAH DASAR
    ========================================================= */
 const istilah = [
   ['Parental (P)','Individu induk yang disilangkan'],
@@ -1047,7 +1380,8 @@ const istilah = [
   ['Gamet','Sel reproduksi haploid (meiosis)'],
   ['Genotipe','Susunan alel (TT, Tt, tt)'],
   ['Fenotipe','Karakter tampak (tinggi/pendek)'],
-  ['Homozigot','Dua alel sama (TT dominan / tt resesif)'],
+  ['Homozigot dominan','Dua alel dominan sama (TT)'],
+  ['Homozigot resesif','Dua alel resesif sama (tt)'],
   ['Heterozigot','Dua alel berbeda (Tt)'],
   ['Dominan','Menutupi alel lain (T)'],
   ['Resesif','Tertutupi, muncul bila tt']
@@ -1065,7 +1399,7 @@ function buildIstilah(){
 buildIstilah();
 
 /* =========================================================
-   10. SIMULASI C.2 — SEGREGASI
+   12. SIMULASI C.2 — SEGREGASI
    ========================================================= */
 function simSegregasi(){
   const t1 = document.getElementById('seg-t');
@@ -1076,7 +1410,7 @@ function simSegregasi(){
 }
 
 /* =========================================================
-   11. SIMULASI C.3 — ASORTASI BEBAS
+   13. SIMULASI C.3 — ASORTASI BEBAS
    ========================================================= */
 function simAsortasi(){
   const ids = ['as-bk1','as-bk2','as-bk3','as-bk4'];
@@ -1085,7 +1419,7 @@ function simAsortasi(){
 }
 
 /* =========================================================
-   12. SIMULASI E.2 — GAMET DIHIBRID
+   14. SIMULASI E.2 — GAMET DIHIBRID
    ========================================================= */
 function simGametDihibrid(){
   const ids = ['eg-bk1','eg-bk2','eg-bk3','eg-bk4'];
@@ -1094,7 +1428,7 @@ function simGametDihibrid(){
 }
 
 /* =========================================================
-   13. PUNNETT 2×2
+   15. PUNNETT 2×2
    ========================================================= */
 const p2 = document.getElementById('punnett2');
 function buatPunnett2(){
@@ -1124,7 +1458,7 @@ function resetPunnett2(){
 buatPunnett2();
 
 /* =========================================================
-   14. PUNNETT 4×4 + BIJI
+   16. PUNNETT 4×4 + BIJI
    ========================================================= */
 const p4 = document.getElementById('punnett4');
 const gamet = ['BK','Bk','bK','bk'];
@@ -1193,24 +1527,21 @@ function tampilkanBiji(){
 }
 
 /* =========================================================
-   15. KEYBOARD SHORTCUT
+   17. KEYBOARD SHORTCUT
    ========================================================= */
 document.addEventListener('keydown', e=>{
-  if(e.key==='ArrowRight'){ const n=document.querySelector('nav.bab button.active').nextElementSibling; if(n) n.click(); }
-  if(e.key==='ArrowLeft'){ const p=document.querySelector('nav.bab button.active').previousElementSibling; if(p) p.click(); }
+  if(e.key==='ArrowRight'){ tbNext.click(); }
+  if(e.key==='ArrowLeft'){ tbPrev.click(); }
   if(e.key===' '){ e.preventDefault(); document.getElementById('btnPlay').click(); }
   if(e.key==='Escape'){ synth.cancel(); sembunyiSubtitle(); }
   if(e.key==='f'||e.key==='F'){ tbFull.click(); }
 });
 
 /* =========================================================
-   16. NARASI AWAL
+   18. STATUS AWAL
    ========================================================= */
 window.addEventListener('load', ()=>{
-  setTimeout(()=>{
-    const nar = document.querySelector('#A1 .narr');
-    if(nar) ucapkan(nar.dataset.narasi);
-  }, 600);
+  setStatus('Klik ▶ Putar untuk narasi');
 });
 </script>
 </body>
